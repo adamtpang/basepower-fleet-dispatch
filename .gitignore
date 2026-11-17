@@ -16,3 +16,8 @@ docs/base-repo-learning/
 assets/fonts/
 .vercel/staging/
 analysis/cache/
+
+# Private local agent transcripts (never commit or deploy)
+docs/grokbot/
+docs/sessions/
+SESSION_DIGEST.md
