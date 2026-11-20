@@ -6,12 +6,9 @@ is kept, moved to a <p class="mw-note"> at the end of its <main>. Safe to run ag
 """
 import glob, re
 
-FOOTER = ('<!--mw-footer--><footer class="mw-footer"><nav aria-label="Site"><a href="/about">About</a><a href="/sources">Sources</a>'
-          '<a href="/notes">Notes</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav>'
-          '<p>megawatt.fun is independent. It is not affiliated with Base Power, ERCOT, PJM, Oncor or any company named on it. '
-          'Figures are public data or labelled estimates.</p></footer><!--/mw-footer-->')
+FOOTER = open('index.html', encoding='utf-8').read().split('<!--mw-footer-->')[1].split('<!--/mw-footer-->')[0].join(['<!--mw-footer-->', '<!--/mw-footer-->'])  # index.html is the master
 PRELOAD = ''.join('<link rel="preload" href="/fonts/ibm-plex-sans-latin-%s-normal.woff2" as="font" type="font/woff2" crossorigin>' % w for w in ('300', '400', '600'))
-FULL = {'market.html', 'notes/expansion-map.html', 'ops.html'}  # pages that run edge to edge
+FULL = {'markets.html', 'notes/expansion-map.html', 'ops.html'}  # pages that run edge to edge
 SKIP = {'essay.html'}  # a fixed-size sheet made to be screenshotted
 
 for path in sorted(glob.glob('*.html') + glob.glob('notes/*.html') + ['scripts/plug-and-play.template.html']):

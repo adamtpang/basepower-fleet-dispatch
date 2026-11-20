@@ -104,7 +104,7 @@ test('real data: default utility exists and known ids resolve', () => {
 test('no em dashes in pitch files', () => {
   const fs = require('node:fs');
   const path = require('node:path');
-  for (const f of ['pitch-core.js', 'pitch.js', 'pitch.html', 'pitch.css']) {
+  for (const f of ['pitch-core.js', 'pitch.js', 'utilities.html', 'pitch.css']) {
     const p = path.join(__dirname, '..', f);
     if (fs.existsSync(p)) assert.ok(!fs.readFileSync(p, 'utf8').includes(String.fromCharCode(0x2014)), f);
   }

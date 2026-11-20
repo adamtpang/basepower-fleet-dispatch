@@ -139,15 +139,15 @@ test('fund: a utility that pays more supports more debt, and the funded cost is 
 });
 
 test('page: the homepage loads its parts, links the other tools, and keeps the independence line', () => {
-  const html = fs.readFileSync(root('index.html'), 'utf8');
+  const html = fs.readFileSync(root('one-day.html'), 'utf8'); // the one-day page, shelved 2026-11-20
   for (const f of ['vendor/carbon/styles.min.css', 'shell.css', 'nav.js', 'day.css', 'pjm-core.js', 'finance-core.js', 'day-core.js', 'day.js', 'day-scene.js']) assert.ok(html.includes('/' + f), f);
-  for (const href of ['/pjm', '/market', '/battery', '/live', '/notes', '/about', '/privacy', '/sources']) assert.ok(html.includes('href="' + href + '"'), href);
+  for (const href of ['/', '/markets', '/about', '/privacy', '/sources']) assert.ok(html.includes('href="' + href + '"'), href);
   assert.match(html, /id="stage-canvas" hidden/);
   assert.match(html, /id="stage-fallback"/);
   assert.match(html, /<input id="hour" type="range" min="0" max="23"/);
   assert.match(html, /Not affiliated with Base Power/);
   assert.equal((html.match(/role="tab"/g) || []).length, 4);
-  for (const f of ['index.html', 'day.css', 'day.js', 'day-core.js', 'day-scene.js', 'scripts/day-ercot.cjs', 'data/day-ercot.json']) {
+  for (const f of ['one-day.html', 'day.css', 'day.js', 'day-core.js', 'day-scene.js', 'scripts/day-ercot.cjs', 'data/day-ercot.json']) {
     assert.ok(!fs.readFileSync(root(f), 'utf8').includes(String.fromCharCode(0x2014)), f + ' has no em dash');
   }
   assert.match(html, /id="chart"/);
@@ -169,7 +169,7 @@ test('design language: Carbon is vendored with no outside URLs, and every page h
     assert.ok(fs.existsSync(root('fonts/ibm-plex-sans-latin-' + w + '-normal.woff2')));
   }
   const header = /<!--mw-header-->[\s\S]*?<!--\/mw-header-->/.exec(fs.readFileSync(root('index.html'), 'utf8'))[0];
-  for (const href of ['/generation', '/', '/battery', '/pjm', '/market', '/data-centers', '/siting', '/grid', '/live', '/finance', '/notes']) assert.ok(header.includes('href="' + href + '"'), href);
+  for (const href of ['/', '/markets', '/utilities', '/supplychain', '/financing', '/launch', '/about']) assert.ok(header.includes('href="' + href + '"'), href); // the five gifts
   const pages = fs.readdirSync(root('.')).filter((f) => f.endsWith('.html')).concat(fs.readdirSync(root('notes')).map((f) => 'notes/' + f).filter((f) => f.endsWith('.html')));
   let shared = 0;
   for (const f of pages) {
@@ -183,12 +183,13 @@ test('design language: Carbon is vendored with no outside URLs, and every page h
   assert.ok(shared >= 28, shared + ' pages share the header');
 });
 
-test('page: the PJM ranking moved to /pjm and nothing still redirects it home', () => {
+test('page: the PJM ranking stays at /pjm, unlisted since 2026-11-20', () => {
   const pjm = fs.readFileSync(root('pjm.html'), 'utf8');
   assert.match(pjm, /<link rel="canonical" href="https:\/\/megawatt\.fun\/pjm">/);
   const vercel = JSON.parse(fs.readFileSync(root('vercel.json'), 'utf8'));
   assert.ok(!vercel.redirects.some((r) => r.source === '/pjm'));
-  assert.match(fs.readFileSync(root('sitemap.xml'), 'utf8'), /megawatt\.fun\/pjm</);
+  assert.doesNotMatch(fs.readFileSync(root('sitemap.xml'), 'utf8'), /megawatt\.fun\/pjm</);
+  assert.match(pjm, /<meta name="robots" content="noindex">/);
 });
 
 test('frame: every page carries the same header and footer, and loads the shared shell', () => {

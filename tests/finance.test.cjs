@@ -127,7 +127,7 @@ test('page defaults load, normalize, and produce a sane result', () => {
 });
 
 test('no em dashes in the finance files', () => {
-  for (const f of ['finance.html', 'finance.js', 'finance-core.js', 'finance.css', 'data/finance-defaults.json', 'tests/finance.test.cjs', 'api/v1/finance.js', 'docs/plug-and-play/finance.md', 'docs/api.md']) {
+  for (const f of ['financing.html', 'finance.js', 'finance-core.js', 'finance.css', 'data/finance-defaults.json', 'tests/finance.test.cjs', 'api/v1/finance.js', 'docs/plug-and-play/finance.md', 'docs/api.md']) {
     const p = path.join(__dirname, '..', f);
     if (fs.existsSync(p)) assert.ok(!fs.readFileSync(p, 'utf8').includes(String.fromCharCode(0x2014)), f);
   }
@@ -266,7 +266,7 @@ test('generic fleet: 1,000 batteries, no company valuation or member count in th
   assert.equal(f.value, 1000);
   assert.equal(f.integer, true);
   assert.equal(f.kind, 'assumption');
-  for (const name of ['finance.html', 'finance.js', 'data/finance-defaults.json', 'api/v1/finance.js']) {
+  for (const name of ['financing.html', 'finance.js', 'data/finance-defaults.json', 'api/v1/finance.js']) {
     const t = fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
     assert.doesNotMatch(t, /30,000|30000|Series D|valuation|raised to date/, name);
   }
@@ -404,7 +404,7 @@ test('copy: cost basis label, location pricing, export and ADER, depreciation', 
   const P = Object.fromEntries(DEF.presets.base_published.values.map((v) => [v.key, v]));
   assert.match(P.capexPerKwh.note, /may include Base's margin/);
   assert.match(P.upfront.note, /vary by address/);
-  const html = fs.readFileSync(path.join(__dirname, '../finance.html'), 'utf8');
+  const html = fs.readFileSync(path.join(__dirname, '../financing.html'), 'utf8');
   assert.match(html, /ercot\.com\/mktrules\/pilots\/ader/);
   assert.doesNotMatch(html, /export earns the load-zone price only if/);
   for (const re of [/Who keeps the export value/, /\(a\) The owner is the home's retail provider/, /\(b\) The owner is a third party/, /\(c\) <a href="https:\/\/www\.ercot\.com\/mktrules\/pilots\/ader">/, /11\.4\.4\.3/, /6\.6\.3\.2/, /25\.217\(f\)\(2\)/, /Not settled by these sources/, /bridge loan sized on the credit/]) assert.match(html, re);
@@ -415,7 +415,7 @@ test('copy: cost basis label, location pricing, export and ADER, depreciation', 
 
 // ---------- review fixes, 2026-11-04: generic defaults, returns, zones, ADER, ITC, comma rule ----------
 
-const HTML = fs.readFileSync(path.join(__dirname, '../finance.html'), 'utf8');
+const HTML = fs.readFileSync(path.join(__dirname, '../financing.html'), 'utf8');
 const zoneInputs = (zoneId, over = {}) => {
   const z = ZV.zones.find((x) => x.id === zoneId);
   return defaultInputs(Object.assign({ arbPerYear: z.usdPerYear, zone: z.id, zoneMarket: z.market }, over));

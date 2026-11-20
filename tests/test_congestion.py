@@ -64,11 +64,9 @@ class CongestionDataTests(unittest.TestCase):
 
     def test_routes_are_published(self):
         self.assertIn("/notes/where-batteries-earn-most", (ROOT / "scripts" / "serve.py").read_text())
-        self.assertIn("https://megawatt.fun/notes/where-batteries-earn-most", (ROOT / "sitemap.xml").read_text())
-        self.assertIn("https://megawatt.fun/notes/where-batteries-earn-most", (ROOT / "llms.txt").read_text())
-        home = (ROOT / "index.html").read_text()
-        self.assertIn('href="/notes">Notes</a>', home)
-        self.assertIn('href="/live">Live prices</a>', home)  # in the shared header
+        # Notes are shelved since 2026-11-20: still served, unlisted.
+        self.assertNotIn("https://megawatt.fun/notes/where-batteries-earn-most", (ROOT / "sitemap.xml").read_text())
+        self.assertIn('content="noindex"', HTML)
 
     def test_quantile_matches_the_builder(self):
         from analysis.build_congestion import block_of, quantile
