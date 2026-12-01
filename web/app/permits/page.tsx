@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-const AGE = ["var(--tone-blue-solid)", "var(--tone-cyan-solid)", "var(--tone-orange-solid)", "var(--destructive)"];
+const AGE = ["var(--bpc-color-green-20)", "var(--bpc-color-green-60)", "var(--bpc-color-yellow-20)", "var(--bpc-color-orange-60)"]; // newest to oldest
 
 export default function Permits() {
   const d = loadPermits(), b = d.base, o = d.open, p = d.peers;
@@ -23,8 +23,8 @@ export default function Permits() {
   const step = Math.max(1, Math.round(d.weeks.length / 7));
   return (
     <Page current="/permits">
-      <h1 className="text-[32px] leading-[1.15] font-medium tracking-[-0.02em] text-balance sm:text-[44px]">Base Power's Austin permit clock.</h1>
-      <p className="mt-4 max-w-[42rem] text-[17px] leading-[1.55] text-foreground/90">
+      <h1 className="text-display text-brand text-balance">Base Power's Austin permit clock.</h1>
+      <p className="mt-4 max-w-[42rem] text-[1.125rem] leading-[1.5]">
         Since July 2026 the City of Austin has issued {count(b.permits)} electrical permits to Base Power for home batteries. The city takes a median of {whole(b.step1.median)} days to issue one. After that, {share(w60)} pass final inspection within 60 days and {share(w90)} within 90.
       </p>
       <Small className="mt-3">
@@ -50,7 +50,7 @@ export default function Permits() {
         <Panel aria-labelledby="h-s1">
           <PanelHead id="h-s1" title="Step 1: from application to permit" sub={`Days between the application date and the issue date on the city's record. Half of Base's permits were issued within ${whole(b.step1.median)} days and nine in ten within ${whole(b.step1.p90)}.`} />
           <div className="p-5 pt-4 sm:p-6 sm:pt-4">
-            <Bars items={d.step1Histogram} value={(x) => x.n} color="var(--tone-cyan-solid)" label={(x) => (x.days % 5 === 0 ? `${x.days}${x.days === 40 ? "+" : ""}` : null)} title={(x) => `${x.days}${x.days === 40 ? " or more" : ""} days: ${x.n} permits`} />
+            <Bars items={d.step1Histogram} value={(x) => x.n} color="var(--bpc-color-green-60)" label={(x) => (x.days % 5 === 0 ? `${x.days}${x.days === 40 ? "+" : ""}` : null)} title={(x) => `${x.days}${x.days === 40 ? " or more" : ""} days: ${x.n} permits`} />
             <Small className="mt-2">Number of permits by days waited. The last bar is 40 days or more.</Small>
           </div>
           <DataTable caption="Permit waits by month issued" head={["Month issued", "Permits", "Median wait", "Nine in ten within", "Final in 45 days", "Final in 60 days"]}
@@ -64,7 +64,7 @@ export default function Permits() {
           <PanelHead id="h-s2" title="Step 2: from permit to final inspection" sub={`This wait covers the install and the city's inspection. Of permits old enough to judge, ${share(w45)} were final within 45 days and ${share(w60)} within 60. Among the ${count(b.step2Finished.n)} that have finished, the median was ${whole(b.step2Finished.median)} days.`} />
           <div className="space-y-5 p-5 sm:p-6">
             <div>
-              <p className="mb-3 text-[13.5px] leading-5 font-medium">Open permits by days since issue</p>
+              <p className="mb-3 text-small font-semibold">Open permits by days since issue</p>
               <Split parts={o.buckets.map((x, i) => ({ label: x.label, n: x.n, color: AGE[i] }))} />
             </div>
             <Note tone="orange">{count(o.total)} permits are open. {over90} of them were issued more than 90 days ago and have no final inspection on record. Those are the ones worth a look first.</Note>
@@ -92,20 +92,20 @@ export default function Permits() {
         </Panel>
 
         <Panel className="p-5 sm:p-6" aria-labelledby="h-not">
-          <h2 id="h-not" className="text-[18.5px] leading-6 font-medium tracking-[-0.01em]">What this does not show</h2>
-          <ul className="mt-3 max-w-[42rem] list-disc space-y-2 pl-5 text-[14.5px] leading-[1.5]">
-            <li><strong className="font-medium">The customer's side of onboarding.</strong> The time from sign-up to the permit application, and the back-and-forth with the homeowner, are not in public records.</li>
-            <li><strong className="font-medium">Applications still waiting.</strong> The city publishes a permit once it is issued. Applications in review are not in the data, so the true queue is longer than what is shown.</li>
-            <li><strong className="font-medium">The utility's step.</strong> A final city inspection is not Austin Energy's permission to operate.</li>
-            <li><strong className="font-medium">Why a permit is open.</strong> An open permit may be waiting on the install, the inspection, a correction, or a record that was never closed.</li>
-            <li><strong className="font-medium">Other cities.</strong> This is Austin only. Dallas publishes issue dates without the other two, and I found no open permit feed for Houston or San Antonio.</li>
-            <li><strong className="font-medium">Who is Base.</strong> Permits are matched on the contractor name "Base Power". {d.baseEarlier} earlier permits under that name, issued before July 2026, are left out.</li>
+          <h2 id="h-not" className="text-h4 text-brand">What this does not show</h2>
+          <ul className="mt-3 max-w-[42rem] list-disc space-y-2 pl-5 text-small">
+            <li><strong className="font-semibold">The customer's side of onboarding.</strong> The time from sign-up to the permit application, and the back-and-forth with the homeowner, are not in public records.</li>
+            <li><strong className="font-semibold">Applications still waiting.</strong> The city publishes a permit once it is issued. Applications in review are not in the data, so the true queue is longer than what is shown.</li>
+            <li><strong className="font-semibold">The utility's step.</strong> A final city inspection is not Austin Energy's permission to operate.</li>
+            <li><strong className="font-semibold">Why a permit is open.</strong> An open permit may be waiting on the install, the inspection, a correction, or a record that was never closed.</li>
+            <li><strong className="font-semibold">Other cities.</strong> This is Austin only. Dallas publishes issue dates without the other two, and I found no open permit feed for Houston or San Antonio.</li>
+            <li><strong className="font-semibold">Who is Base.</strong> Permits are matched on the contractor name "Base Power". {d.baseEarlier} earlier permits under that name, issued before July 2026, are left out.</li>
           </ul>
         </Panel>
 
         <Panel className="p-5 sm:p-6" aria-labelledby="h-next">
-          <h2 id="h-next" className="text-[18.5px] leading-6 font-medium tracking-[-0.01em]">Three things I would check with Base's own data</h2>
-          <ol className="mt-3 max-w-[42rem] list-decimal space-y-2 pl-5 text-[14.5px] leading-[1.5]">
+          <h2 id="h-next" className="text-h4 text-brand">Three things I would check with Base's own data</h2>
+          <ol className="mt-3 max-w-[42rem] list-decimal space-y-2 pl-5 text-small">
             <li>What separates the permits that reach final inspection in 30 days from the ones still open at 90: the crew, the inspector, the home, or a correction.</li>
             <li>How many days pass between a customer signing and the permit application, and which missing item causes most of the back-and-forth.</li>
             <li>Whether the same two clocks can be read for each city before Base enters it, from other installers' permits.</li>

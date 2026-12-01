@@ -44,8 +44,8 @@ export default function Home() {
   ];
   return (
     <Page>
-      <h1 className="max-w-[20ch] text-[34px] leading-[1.12] font-medium tracking-[-0.025em] text-balance sm:text-[52px]">Five things that slow down a home battery company.</h1>
-      <div className="mt-5 max-w-[42rem] space-y-3 text-[17px] leading-[1.55] text-foreground/90">
+      <h1 className="max-w-[22ch] text-display text-brand text-balance">Five things that slow down a home battery company.</h1>
+      <div className="mt-5 max-w-[42rem] space-y-3 text-[1.125rem] leading-[1.5]">
         <p>A civilization advances by using more energy. Humanity sits at about 0.73 on the Kardashev scale, and the grid is one of the things holding it there: it is built for its busiest hour and sits part idle the rest. A battery on a home lets the same wires deliver more.</p>
         <p>So every home battery installed sooner is a small step up. Base Power is installing them fast, and five things slow that down. I built a working tool for each one, from public data.</p>
       </div>
@@ -55,10 +55,10 @@ export default function Home() {
 
       <ol aria-label="How the five tools connect to the climb" className="mt-8 grid gap-2 md:grid-cols-4">
         {CHAIN.map(([t, s], i) => (
-          <li key={t} className={i === 3 ? "rounded-[16px] bg-foreground px-5 py-4 text-background" : "rounded-[16px] bg-card px-5 py-4 shadow-[0_1px_2px_rgb(0_0_0/0.04)] ring-1 ring-foreground/[0.06]"}>
-            <p className={i === 3 ? "text-[11.5px] leading-4 text-background/60 tabular-nums" : "text-[11.5px] leading-4 text-muted-foreground tabular-nums"}>{i + 1} of 4</p>
-            <p className="mt-1 text-[15.5px] leading-5 font-medium">{t}</p>
-            <p className={i === 3 ? "mt-1 text-[12.5px] leading-[1.4] text-background/70" : "mt-1 text-[12.5px] leading-[1.4] text-muted-foreground"}>{s}</p>
+          <li key={t} className={i === 3 ? "rounded-xl bg-green-90 px-5 py-4 text-white" : "rounded-xl bg-card px-5 py-4"}>
+            <p className={i === 3 ? "text-label text-green-20 tabular-nums" : "text-label text-muted-foreground tabular-nums"}>{i + 1} of 4</p>
+            <p className="mt-1 text-body font-semibold">{t}</p>
+            <p className={i === 3 ? "mt-1 text-caption text-white/85" : "mt-1 text-caption text-muted-foreground"}>{s}</p>
           </li>
         ))}
       </ol>
@@ -66,30 +66,30 @@ export default function Home() {
       <ol className="mt-4 space-y-2">
         {tools.map((t, i) => (
           <li key={t.href}>
-            <a href={t.href} className="group block rounded-[16px] bg-card p-5 shadow-[0_1px_2px_rgb(0_0_0/0.04)] ring-1 ring-foreground/[0.06] transition-shadow hover:shadow-md hover:ring-foreground/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-6">
+            <a href={t.href} className="group block rounded-xl bg-card p-5 transition-shadow hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-90 sm:p-6">
               <div className="flex items-baseline gap-3">
-                <span className="text-[13px] leading-5 text-muted-foreground tabular-nums">{i + 1}</span>
-                <h2 className="text-[19px] leading-6 font-medium tracking-[-0.01em] group-hover:underline group-hover:underline-offset-4">{t.title}</h2>
+                <span className="text-small text-muted-foreground tabular-nums">{i + 1}</span>
+                <h2 className="text-h4 text-brand group-hover:underline group-hover:underline-offset-4">{t.title}</h2>
               </div>
               <div className="mt-4 grid gap-3 md:grid-cols-2 md:gap-4">
-                <div className="rounded-xl bg-muted/60 px-4 py-3">
-                  <p className="text-[11.5px] leading-4 font-medium text-muted-foreground">Today</p>
-                  <p className="mt-1 text-[14.5px] leading-[1.5] text-foreground/80">{t.today}</p>
+                <div className="rounded-lg bg-grey-5 px-4 py-3">
+                  <p className="text-label text-muted-foreground">Today</p>
+                  <p className="mt-1 text-small text-grey-80">{t.today}</p>
                 </div>
-                <div className="rounded-xl bg-tone-green-bg px-4 py-3 ring-1 ring-inset ring-tone-green-border">
-                  <p className="text-[11.5px] leading-4 font-medium text-tone-green-fg">With this tool</p>
-                  <p className="mt-1 text-[14.5px] leading-[1.5]">{t.tool}</p>
+                <div className="rounded-lg bg-green-5 px-4 py-3">
+                  <p className="text-label text-green-90">With this tool</p>
+                  <p className="mt-1 text-small text-green-100">{t.tool}</p>
                 </div>
               </div>
-              <p className="mt-3 text-[12.5px] leading-5 text-muted-foreground">Why it matters for the climb: {t.why}</p>
+              <p className="mt-3 text-caption text-muted-foreground">Why it matters for the climb: {t.why}</p>
             </a>
           </li>
         ))}
       </ol>
 
       <Panel className="mt-4 p-5 sm:p-6" aria-labelledby="h-next">
-        <h2 id="h-next" className="text-[18.5px] leading-6 font-medium tracking-[-0.01em]">Three things I would test on day one with Base's data</h2>
-        <ol className="mt-3 max-w-[42rem] list-decimal space-y-1.5 pl-5 text-[14.5px] leading-[1.5]">
+        <h2 id="h-next" className="text-h4 text-brand">Three things I would test on day one with Base's data</h2>
+        <ol className="mt-3 max-w-[42rem] list-decimal space-y-1.5 pl-5 text-small">
           <li>Which missing item causes most of the back-and-forth between a customer signing and the permit application.</li>
           <li>What separates the permits that reach final inspection in 30 days from the ones still open at 90.</li>
           <li>Where on the grid one more battery is worth the most, down to the feeder.</li>

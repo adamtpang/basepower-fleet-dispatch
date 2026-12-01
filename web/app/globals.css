@@ -233,3 +233,201 @@
 /* megawatt.fun: the typeface, set plainly. The theme's --font-sans was not reaching the page, so text fell back to a serif. */
 :root { --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif; }
 html, body { font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif; }
+
+/* ==== Base Power design language (theme) ====
+   Copied from ../design/base-language/base-tokens.css, which was measured from basepowercompany.com on 2026-12-01.
+   It comes last so it overrides the neutral shadcn and Panelo values above. Edit the source file, then copy it here.
+   Measurements only: no Base logo, typeface files, photos or copy. megawatt.fun is not affiliated with Base Power. */
+/* Base Power design language as Tailwind v4 + shadcn tokens (light theme).
+   Measured 2026-12-01 from basepowercompany.com (/, /pricing, /how-it-works, /compare, /get-started)
+   at 1280px and 390px, from computed styles and Base's own :root custom properties.
+   Measurements and structure only: no Base logo, wordmark, photos, copy or font files.
+   megawatt.fun is independent: "Not affiliated with or endorsed by Base Power".
+
+   Use: import this from globals.css after `@import "tailwindcss";`, or paste the blocks in.
+   Font: Base uses PP Neue Montreal (commercial, Pangram Pangram). Do not ship it.
+   Instrument Sans (OFL) is the stand-in; see README.md for metric notes. */
+
+:root {
+  /* ---- Base's full palette, exactly as Base's :root declares it (live, 2026-12-01) ---- */
+  --bpc-color-white: #ffffff;
+  --bpc-color-grey-5: #f0eeeb;   /* page background */
+  --bpc-color-grey-20: #d8d7d5;  /* borders, muted panels */
+  --bpc-color-grey-40: #a9a8a7;  /* tertiary text, mostly on dark footer */
+  --bpc-color-grey-60: #7f7d7a;
+  --bpc-color-grey-80: #54524f;  /* secondary text */
+  --bpc-color-grey-100: #292826; /* ink, dark sections */
+  --bpc-color-green-5: #d6f0b4;  /* primary button hover */
+  --bpc-color-green-20: #b2dd79; /* primary button fill, accent on dark */
+  --bpc-color-green-60: #77a45a;
+  --bpc-color-green-90: #1e4d2b; /* brand green: headings, button text, stats, focus ring */
+  --bpc-color-green-100: #102a17;
+  --bpc-color-orange-5: #fbe3d8;
+  --bpc-color-orange-40: #f09064;
+  --bpc-color-orange-60: #ed6c30; /* accent; not seen on the five pages measured, keep it rare */
+  --bpc-color-orange-90: #742c0b;
+  --bpc-color-blue-10: #cce5f5;
+  --bpc-color-blue-40: #68baed;
+  --bpc-color-blue-60: #048ee5;
+  --bpc-color-blue-80: #06507e;
+  --bpc-color-blue-100: #07314b;
+  --bpc-color-yellow-5: #fdf1d3;
+  --bpc-color-yellow-10: #f9d77d;
+  --bpc-color-yellow-20: #f7c33c;
+  --bpc-color-yellow-60: #aa8422;
+  --bpc-color-yellow-80: #5e4507;
+  --bpc-color-red-5: #ffccc7;
+  --bpc-color-red-20: #ff948a;
+  --bpc-color-red-80: #c51808;
+  --bpc-color-grid-off: #bf5249;
+  --bpc-color-timeline-active: #084d41;
+  --bpc-color-timeline-inactive: #cdd3cf;
+
+  /* ---- shadcn semantic tokens ---- */
+  --background: var(--bpc-color-grey-5);
+  --foreground: var(--bpc-color-grey-100);
+  --card: var(--bpc-color-white);
+  --card-foreground: var(--bpc-color-grey-100);
+  --popover: var(--bpc-color-white);
+  --popover-foreground: var(--bpc-color-grey-100);
+  --primary: var(--bpc-color-green-20);
+  --primary-foreground: var(--bpc-color-green-90);
+  --secondary: var(--bpc-color-white);
+  --secondary-foreground: var(--bpc-color-grey-100);
+  --muted: var(--bpc-color-grey-20);
+  --muted-foreground: var(--bpc-color-grey-80);
+  --accent: var(--bpc-color-green-5);
+  --accent-foreground: var(--bpc-color-green-90);
+  --destructive: var(--bpc-color-red-80);
+  --border: var(--bpc-color-grey-20);
+  --input: var(--bpc-color-grey-20);
+  --ring: var(--bpc-color-green-90);
+  --brand: var(--bpc-color-green-90);
+  --brand-foreground: var(--bpc-color-white);
+  --inverse: var(--bpc-color-grey-100);
+  --inverse-foreground: var(--bpc-color-white);
+  --inverse-muted: rgb(255 255 255 / 0.85);
+  --scrim: rgb(0 0 0 / 0.55);
+
+  /* Charts: Base shows no charts on the measured pages. This order is a suggestion from its palette, not a measurement. */
+  --chart-1: var(--bpc-color-green-90);
+  --chart-2: var(--bpc-color-green-20);
+  --chart-3: var(--bpc-color-orange-60);
+  --chart-4: var(--bpc-color-blue-60);
+  --chart-5: var(--bpc-color-yellow-20);
+
+  /* Shape */
+  --radius: 0.5rem;          /* 8px: buttons, nav links, icon buttons */
+  --radius-card: 1.25rem;    /* 20px: white cards */
+  --radius-panel: 1rem;      /* 16px: media and inner panels */
+  --radius-row: 0.25rem;     /* 4px: list rows (pricing area list) */
+
+  /* Shadows are rare; cards are flat. */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-sm: 0 2px 8px 0 rgb(0 0 0 / 0.08);
+  --shadow-md: 0 4px 12px 0 rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 12px 32px 0 rgb(0 0 0 / 0.16);
+
+  /* Layout */
+  --header-h: 69px;          /* 53px under 768px */
+  --container-max: 1376px;
+  --gutter: 2rem;            /* 32px desktop, 16px under 768px */
+  --section-y: 6rem;         /* 96px desktop, 64px under 768px */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 150ms;
+
+  /* Responsive heading sizes, read by the @theme type scale below */
+  --fs-display: 3rem;
+  --fs-h2: 2.5rem;
+  --fs-h3: 2rem;
+}
+
+@media (max-width: 767.98px) {
+  :root { --header-h: 53px; --gutter: 1rem; --section-y: 4rem; }
+}
+
+@theme inline {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-inverse: var(--inverse);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-grey-5: var(--bpc-color-grey-5);
+  --color-grey-20: var(--bpc-color-grey-20);
+  --color-grey-40: var(--bpc-color-grey-40);
+  --color-grey-60: var(--bpc-color-grey-60);
+  --color-grey-80: var(--bpc-color-grey-80);
+  --color-grey-100: var(--bpc-color-grey-100);
+  --color-green-5: var(--bpc-color-green-5);
+  --color-green-20: var(--bpc-color-green-20);
+  --color-green-60: var(--bpc-color-green-60);
+  --color-green-90: var(--bpc-color-green-90);
+  --color-green-100: var(--bpc-color-green-100);
+  --color-orange-5: var(--bpc-color-orange-5);
+  --color-orange-40: var(--bpc-color-orange-40);
+  --color-orange-60: var(--bpc-color-orange-60);
+  --color-orange-90: var(--bpc-color-orange-90);
+
+  --radius-sm: var(--radius-row);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius-panel);
+  --radius-xl: var(--radius-card);
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  /* Type scale: size / line height / letter spacing / weight. Body tracking is +0.2px everywhere, a Base habit. */
+  --text-display: var(--fs-display); --text-display--line-height: 1.1; --text-display--font-weight: 600; /* 48/52.8 H1 */
+  --text-h2: var(--fs-h2);   --text-h2--line-height: 1.1;       --text-h2--font-weight: 600;        /* 40/44 */
+  --text-stat: 2.75rem;      --text-stat--line-height: 1;       --text-stat--letter-spacing: -0.03em; --text-stat--font-weight: 600; /* 44/44, green-90 */
+  --text-h3: var(--fs-h3);   --text-h3--line-height: 1.2;      --text-h3--font-weight: 600;        /* 32/38.4 */
+  --text-h4: 1.25rem;        --text-h4--line-height: 1.35;      --text-h4--font-weight: 600;        /* 20/27 */
+  --text-body: 1rem;         --text-body--line-height: 1.5;     --text-body--letter-spacing: 0.2px; /* 16/24 */
+  --text-small: 0.875rem;    --text-small--line-height: 1.5;    --text-small--letter-spacing: 0.2px; /* 14/21 */
+  --text-caption: 0.75rem;   --text-caption--line-height: 1.5;  --text-caption--letter-spacing: 0.2px; /* 12/18 */
+  --text-label: 0.75rem;     --text-label--line-height: 1.5;    --text-label--letter-spacing: 0.48px; --text-label--font-weight: 500; /* 12, wider */
+
+  --breakpoint-xs: 478px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 991px;
+  --breakpoint-xl: 1088px;
+  --breakpoint-2xl: 1440px;
+
+  --ease-standard: var(--ease-standard);
+}
+
+/* Mobile type (under 768px), measured at 390px: H1 40/44, H2 32/38.4, H3 20/27. */
+@media (max-width: 767.98px) {
+  :root { --fs-display: 2.5rem; --fs-h2: 2rem; --fs-h3: 1.25rem; }
+}
+
+/* The typeface is loaded by next/font in layout.tsx, which gives it a generated family name. */
+html, body { font-family: var(--font-instrument), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.2px; }
