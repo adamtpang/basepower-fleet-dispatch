@@ -42,7 +42,7 @@ for (const f of files.filter((f) => /^[^/]+\.html$/.test(f) && !/^(404|_not-foun
 for (const f of files) {
   check(!/(PPNeueMontreal|CLAUDE|AGENTS|HANDOFF|CONTINUE_FROM|PROMPT_|SPEC_|STATUS\.md|\.env)/i.test(f), `${f} should not be served`);
   check(!/^(interviews|scripts|tests|analysis|web|api)\//.test(f), `${f} should not be served`);
-  if (/\.(html|css|js|json|txt|xml)$/.test(f) && !f.startsWith("_next/")) check(!readFileSync(join(DIST, f), "utf8").includes("—"), `${f} contains an em dash`);
+  if (/\.(html|css|js|json|txt|xml)$/.test(f) && !f.startsWith("_next/")) check(!readFileSync(join(DIST, f), "utf8").includes(String.fromCharCode(0x2014)), `${f} contains an em dash`);
 }
 // The install table publishes a ZIP code and dates only.
 check(JSON.stringify(table.columns) === JSON.stringify(["zip", "applied", "permit", "inspection"]), "install table columns changed: check nothing identifying was added");
