@@ -21,3 +21,6 @@ analysis/cache/
 docs/grokbot/
 docs/sessions/
 SESSION_DIGEST.md
+
+# The assembled site, built by web/build-site.mjs
+dist/
