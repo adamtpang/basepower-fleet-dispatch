@@ -40,7 +40,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.path = "/notes/financing-a-home-battery.html"
         elif path in MOVED:  # the four gift pages moved on 2026-11-20 (vercel.json has the same redirects)
             self.send_response(301); self.send_header("Location", MOVED[path]); self.end_headers(); return
-        elif path in {"/one-day", "/markets", "/utilities", "/supplychain", "/financing", "/ops", "/twin", "/data-centers", "/grid", "/generation", "/pjm", "/battery", "/launch", "/plug-and-play", "/deploy", "/tools", "/kardashev", "/live", "/titans", "/roadmap", "/essay", "/why", "/sources", "/base", "/bench", "/about", "/contact", "/privacy", "/siting"}:
+        elif path in {"/permits", "/one-day", "/markets", "/utilities", "/supplychain", "/financing", "/ops", "/twin", "/data-centers", "/grid", "/generation", "/pjm", "/battery", "/launch", "/plug-and-play", "/deploy", "/tools", "/kardashev", "/live", "/titans", "/roadmap", "/essay", "/why", "/sources", "/base", "/bench", "/about", "/contact", "/privacy", "/siting"}:
             self.path = path + ".html"
         super().do_GET()
 
