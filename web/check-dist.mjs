@@ -17,6 +17,7 @@ check(/tracked like a unit on a factory line/.test(text(home)), "homepage headli
 check(/City of Austin/.test(text(home)), "homepage does not name its data source");
 check(/Adam Pang/.test(text(about)) && !/Pangelinan/.test(about), "about page byline");
 check(/noindex/.test(permits), "permit clock should stay out of search engines");
+check(/Not affiliated/i.test(text(five)), "the five-tools page lost its independence line");
 check(/og\.png\?v=2/.test(home), "homepage does not point at the current link preview card");
 
 // 2. The headline number on the page is the one the engine computes from the data file.
