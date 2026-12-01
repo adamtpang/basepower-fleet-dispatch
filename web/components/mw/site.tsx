@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 
 import { cn } from "@/components/panelo-ui/lib/utils";
-import { AUTHOR, TOOLS } from "@/lib/site";
+import { AUTHOR, NAV } from "@/lib/site";
 
 const link = "rounded-md px-3 py-2 text-small font-medium text-foreground hover:bg-grey-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 /** The header every page shares. The phone menu is a <details>, so it works with JavaScript off. */
 export function SiteHeader({ current }: { current?: string }) {
-  const items = [...TOOLS, { href: "/about", nav: "About" }];
+  const items = NAV;
   const list = (extra: string) =>
     items.map((t) => (
       <a key={t.href} href={t.href} aria-current={current === t.href ? "page" : undefined} className={cn(link, extra, current === t.href && "bg-green-5 text-green-90")}>

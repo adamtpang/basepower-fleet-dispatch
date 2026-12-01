@@ -10,3 +10,12 @@ export const TOOLS = [
 export const AUTHOR = { name: "Adam Pang", url: "https://github.com/adamtpang" };
 export const REPO = "https://github.com/adamtpang/megawatt.fun";
 export const INDEPENDENT = "Independent project. Not affiliated with or endorsed by Base Power.";
+
+// megawatt.fun is one thing since 2026-12-01: the field line. The five earlier tools sit behind "Other tools".
+export const NAV = [
+  { href: "/", nav: "Field line" },
+  { href: "/permits", nav: "Permit clock" },
+  { href: "/five", nav: "Other tools" },
+  { href: "/about", nav: "About" },
+] as const;
+export const FACTORY_POST = "https://www.basepowercompany.com/inside/building-the-software-behind-bases-factory";

@@ -21,8 +21,11 @@ npm run preview   # serves ../dist at http://127.0.0.1:8765 with clean addresses
 
 ## Pages rebuilt so far
 
-- `/` (landing)
+- `/` (the field line: every Austin install as a unit on a line; reads `../data/field` at build time, and re-runs the same engine in the browser on a file a person loads)
 - `/permits` (Austin permit clock, reads `../data/permit-clock.json` at build time)
+- `/five` (the five earlier tools, one card each)
+
+The field line's engine is `lib/field-core.mjs`, plain JavaScript so that `tests/field.test.cjs` and the browser run the same file.
 
 Still served from the old files: `/markets`, `/utilities`, `/supplychain`, `/financing`, `/about`, `/contact`, `/privacy`, `/sources`, and the shelved pages.
 

@@ -1,0 +1,15 @@
+{
+  "id": "austin-tx",
+  "version": 1,
+  "name": "Home battery install, City of Austin",
+  "status": "Steps 3, 4 and 6 are measured from the city's public permit records. The others are how an outsider would expect the line to run; Base's own process may differ.",
+  "steps": [
+    { "id": "signed", "label": "Customer signs", "owner": "Base", "evidence": null },
+    { "id": "site", "label": "Site assessed", "owner": "Base and the customer", "evidence": null },
+    { "id": "applied", "label": "Permit applied for", "owner": "Base", "evidence": "City permit record, application date" },
+    { "id": "permit", "label": "Permit issued", "owner": "City of Austin", "evidence": "City permit record, issue date" },
+    { "id": "installed", "label": "Battery installed", "owner": "Install crew", "evidence": null },
+    { "id": "inspection", "label": "Final inspection passed", "owner": "City of Austin", "evidence": "City permit record, completed date with status Final" },
+    { "id": "pto", "label": "Permission to operate", "owner": "Austin Energy", "evidence": null }
+  ]
+}
