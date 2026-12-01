@@ -79,7 +79,7 @@ func TestCrawlerDiscoveryFiles(t *testing.T) {
 	for _, location := range []string{
 		"https://megawatt.fun/",
 		"https://megawatt.fun/markets",
-		"https://megawatt.fun/launch",
+		"https://megawatt.fun/financing",
 		"https://megawatt.fun/about",
 		"https://megawatt.fun/contact",
 		"https://megawatt.fun/privacy",
@@ -101,7 +101,7 @@ func TestHomepagePublishesActionAndTrustLinks(t *testing.T) {
 	home := readSiteFile(t, "index.html")
 	for _, fragment := range []string{
 		`href="/markets">Markets</a>`, // the five gifts are in the shared header
-		`href="/launch">Launch</a>`,
+		`href="/permits">Onboarding</a>`,
 		`href="/about">About`,
 		`href="/contact">Contact`,
 		`href="/privacy">Privacy`,

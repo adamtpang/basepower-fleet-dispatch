@@ -9,7 +9,7 @@ What it does, safe to run again:
 import glob, re
 
 MOVED = {'/market': '/markets', '/pitch': '/utilities', '/supply': '/supplychain', '/finance': '/financing', '/notes/expansion-map': '/markets'}
-GIFT = {'index.html', 'markets.html', 'utilities.html', 'supplychain.html', 'financing.html', 'launch.html',
+GIFT = {'index.html', 'markets.html', 'utilities.html', 'supplychain.html', 'financing.html', 'permits.html',
         'about.html', 'contact.html', 'privacy.html', 'sources.html'}
 NOINDEX = '<meta name="robots" content="noindex">'
 

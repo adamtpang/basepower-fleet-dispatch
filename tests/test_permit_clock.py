@@ -72,6 +72,15 @@ class PermitClockTests(unittest.TestCase):
         self.assertNotIn("megawatt.fun/permits", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
         self.assertIsNone(re.search(r"\d{3,5} [A-Z]+ (ST|DR|RD|LN|AVE|BLVD|CT|CV|TRL|WAY)\b", page), "no street address on the page")
 
+    def test_the_landing_page_quotes_the_same_numbers(self):
+        d = json.loads((ROOT / "data" / "permit-clock.json").read_text(encoding="utf-8"))
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        grab = lambda i: re.search(r'<span id="%s">([^<]*)</span>' % i, home).group(1)
+        self.assertEqual(grab("pc-permits"), format(d["base"]["permits"], ","))
+        self.assertEqual(grab("pc-step1"), pc.num(d["base"]["step1"]["median"]))
+        self.assertEqual(grab("pc-w60"), "%d%%" % round(d["base"]["within"]["60"]["share"] * 100))
+        self.assertIn(pc.fmt_day(d["asOf"]).replace("November", "Nov"), home)
+
 
 if __name__ == "__main__":
     unittest.main()

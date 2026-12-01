@@ -4,12 +4,12 @@
 
 ## Start here
 
-- [Five problems](https://megawatt.fun/): The landing page. One card per tool, each with the problem, one finding and its data date.
+- [Five things that slow down a home battery company](https://megawatt.fun/): The landing page. One card per tool: what happens today, what the tool changes, and why it matters for humanity's energy use.
 - [Markets: where to launch next](https://megawatt.fun/markets): Every US state scored for a home-battery program on public Census, EIA and FEMA data, with a retail path and a utility-partner path, and what one battery earns in each Texas load zone.
 - [Utilities: the case to a utility](https://megawatt.fun/utilities): Pick one of 897 US utilities with at least 10,000 residential customers (EIA-861 2025). One button builds a one-page case for a home-battery program from that utility's own public numbers.
 - [Supply chain: what could stop the next install](https://megawatt.fun/supplychain): One home battery broken into eight parts, each with lead time, price trend, makers and the 2026 US rules that touch it, plus a parts-list checker that runs in the browser.
 - [Financing: how much a lender would lend](https://megawatt.fun/financing): Debt sizing for one generic leased home battery and for a fleet, from the cash the battery earns after the member's payment and the federal storage tax credit. Generic inputs, not Base's numbers.
-- [Launch: a new state without email tennis](https://megawatt.fun/launch): A state planner with the critical path to a first install, a ZIP lookup for the utility and permit office, and what each extra round of back-and-forth costs. Step times are labelled as sourced or assumed.
+- [Onboarding: from signing up to a working battery](https://megawatt.fun/permits): A permit clock built from the City of Austin's public permit records: how long Base Power's home battery permits take to be issued and to pass final inspection, by month and ZIP code. No addresses.
 - [About](https://megawatt.fun/about): Project purpose, operator, scope, and independence.
 - [Sources](https://megawatt.fun/sources): Where the figures come from.
 - [Contact](https://megawatt.fun/contact) and [Privacy](https://megawatt.fun/privacy).

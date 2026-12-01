@@ -10,7 +10,7 @@ import glob, html, re
 IMAGE = 'https://megawatt.fun/og.png?v=1'
 ALT = ('A day of Houston grid prices with a home battery charging midday and powering the home in the evening. '
        'megawatt.fun by Adam Pang.')
-HOME = {'og:title': 'megawatt.fun: one battery, one day'}  # index.html, per OG_PREVIEW_HANDOFF.md section 4
+HOME = {'og:title': 'megawatt.fun: five things that slow down a home battery company'}  # index.html; the homepage became the five-tool landing page on 2026-12-01
 
 def meta(s, attr, key):
     m = re.search(r'<meta %s="%s" content="([^"]*)"' % (attr, re.escape(key)), s)

@@ -169,7 +169,7 @@ test('design language: Carbon is vendored with no outside URLs, and every page h
     assert.ok(fs.existsSync(root('fonts/ibm-plex-sans-latin-' + w + '-normal.woff2')));
   }
   const header = /<!--mw-header-->[\s\S]*?<!--\/mw-header-->/.exec(fs.readFileSync(root('index.html'), 'utf8'))[0];
-  for (const href of ['/', '/markets', '/utilities', '/supplychain', '/financing', '/launch', '/about']) assert.ok(header.includes('href="' + href + '"'), href); // the five gifts
+  for (const href of ['/', '/markets', '/utilities', '/supplychain', '/financing', '/permits', '/about']) assert.ok(header.includes('href="' + href + '"'), href); // the five gifts
   const pages = fs.readdirSync(root('.')).filter((f) => f.endsWith('.html')).concat(fs.readdirSync(root('notes')).map((f) => 'notes/' + f).filter((f) => f.endsWith('.html')));
   let shared = 0;
   for (const f of pages) {
