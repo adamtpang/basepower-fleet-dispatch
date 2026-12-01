@@ -103,6 +103,14 @@ export function parseCsv(text, definition) {
   return { units, errors };
 }
 
+/** The latest date anywhere in a set of units, or null when there is none. A loaded file has no stated "as of" day,
+    so its own latest event stands in for it: nothing in the file can then be in the future. */
+export function latestDate(units) {
+  let last = null;
+  for (const u of units) for (const k in u.events || {}) if (last == null || u.events[k] > last) last = u.events[k];
+  return last;
+}
+
 /**
  * How long a handoff really takes, counting the units that have not finished it yet.
  *

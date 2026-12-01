@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { Page } from "@/components/mw/site";
 import { Panel, Small } from "@/components/mw/ui";
-import { count, loadPermits, shortDate, whole } from "@/lib/permits";
+import { count, loadPermits, longDate, whole } from "@/lib/permits";
 import { AUTHOR } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -40,7 +40,7 @@ export default function FiveTools() {
     { href: "/permits", title: "Onboarding: from signing up to a working battery",
       today: "Between a customer signing and a working battery sit a city permit, an install and an inspection, with back-and-forth at each step.",
       tool: `A clock built from Austin's public permit records: ${count(p.base.permits)} Base Power permits since July, a median of ${whole(p.base.step1.median)} days to get one, and ${w60}% through final inspection within 60 days.`,
-      why: `Each day removed is a battery working a day sooner. Records as of ${shortDate(p.asOf)} 2026.` },
+      why: `Each day removed is a battery working a day sooner. Records as of ${longDate(p.asOf)}.` },
   ];
   return (
     <Page current="/five">

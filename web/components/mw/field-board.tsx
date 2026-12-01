@@ -4,7 +4,8 @@ import { useRef, useState } from "react";
 
 import { Bars, DataTable, Note, Panel, PanelHead, Small } from "@/components/mw/ui";
 import { cn } from "@/components/panelo-ui/lib/utils";
-import { parseCsv, run, STUCK_AFTER, WINDOWS } from "@/lib/field-core.mjs";
+import { latestDate, parseCsv, run, STUCK_AFTER, WINDOWS } from "@/lib/field-core.mjs";
+const longDate = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 import type { Definition, FieldResult } from "@/lib/field-types";
 
 /* The board an operator would look at: one number, the line of stations, the handoffs, the map and the stuck list.
@@ -31,8 +32,10 @@ export function FieldBoard({ definition, initial, points, shapes, asOf }: { defi
     const parsed = parseCsv(text, definition);
     if (parsed.errors.length && !parsed.units.length) return setErrors(parsed.errors);
     try {
-      setResult(run(definition, parsed.units, asOf) as FieldResult);
-      setSource(next);
+      // A loaded file is measured as of its own latest date, not the public records' day.
+      const fileAsOf = latestDate(parsed.units) ?? asOf;
+      setResult(run(definition, parsed.units, fileAsOf) as FieldResult);
+      setSource({ ...next, label: `${next.label}, as of ${longDate(fileAsOf)}` });
       setErrors(parsed.errors);
     } catch (e) {
       setErrors([(e as Error).message]);

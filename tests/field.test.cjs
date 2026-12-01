@@ -118,3 +118,17 @@ test('the public Austin file: agrees with the permit clock, and holds nothing be
   for (const [z, p] of Object.entries(TABLE.zipPoints)) { assert.ok(counts[z] >= 15); assert.equal(p.length, 2); assert.ok(String(p[0]).length <= 6, 'points are rounded to about 100 m and are a ZIP average, not a home'); }
   for (const f of ['web/lib/field-core.mjs', 'scripts/field-units.py', 'data/field/processes/austin-tx.v1.json', 'data/field/processes/houston-tx.draft.json']) assert.ok(!fs.readFileSync(root(f), 'utf8').includes(String.fromCharCode(0x2014)), f + ' has no em dash');
 });
+
+test('a loaded file is measured as of its own latest date, so nothing in it is in the future', async () => {
+  const C = await import(require('node:url').pathToFileURL(root('web/lib/field-core.mjs')).href);
+  const def = JSON.parse(fs.readFileSync(root('data/field/processes/austin-tx.v1.json'), 'utf8'));
+  const csv = ['zip,applied,permit,inspection', '78704,2027-01-05,2027-01-20,', '78704,2027-01-10,2027-01-22,2027-02-15', '78745,2027-02-01,,'].join(String.fromCharCode(10));
+  const parsed = C.parseCsv(csv, def);
+  assert.equal(C.latestDate(parsed.units), '2027-02-15');
+  assert.equal(C.latestDate([]), null);
+  const r = C.run(def, parsed.units, C.latestDate(parsed.units));
+  assert.equal(r.asOf, '2027-02-15');
+  assert.equal(r.units, 3);
+  for (const u of r.stuck) assert.ok(u.days >= 0);
+  assert.equal(r.inProgress, 2, 'the two units without a final inspection are still in progress, not dropped as future');
+});
