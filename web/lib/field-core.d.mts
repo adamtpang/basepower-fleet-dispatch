@@ -1,4 +1,4 @@
-import type { Definition, FieldResult, Unit } from "./field-types";
+import type { Definition, FieldResult, Typical, Unit } from "./field-types";
 export const WINDOWS: number[];
 export const MIN_SHARE: number;
 export const STUCK_AFTER: number;
@@ -9,3 +9,4 @@ export function checkDefinition(definition: unknown): string[];
 export function unitsFromTable(table: { columns: string[]; units: (string | null)[][] }): Unit[];
 export function parseCsv(text: string, definition: Definition): { units: Unit[]; errors: string[] };
 export function run(definition: Definition, units: Unit[], asOf: string): FieldResult;
+export function timeToFinish(pairs: [number, number | null][], asOf: number): Typical;

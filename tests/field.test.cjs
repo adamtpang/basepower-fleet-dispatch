@@ -20,7 +20,9 @@ test('fixture, traced by hand: three units on a three-station line', async () =>
   assert.deepEqual(r.measuredSteps, ['applied', 'permit', 'inspection']);
   assert.deepEqual(r.unmeasuredSteps, ['signed', 'site', 'installed', 'pto']);
   assert.equal(r.units, 3); assert.equal(r.inProgress, 1); assert.equal(r.stuckUnits, 1);
-  assert.deepEqual(r.headline, { from: 'applied', to: 'inspection', label: 'Permit applied for to final inspection passed', finished: 2, medianDays: 35, p90Days: 40 });
+  assert.equal(r.headline.label, 'Permit applied for to final inspection passed');
+  assert.equal(r.headline.finished, 2); assert.equal(r.headline.medianDays, 35); assert.equal(r.headline.p90Days, 40);
+  assert.equal(r.headline.halfByDay, null, 'three units are too few to estimate from');
   const [h1, h2] = r.handoffs;
   assert.equal(h1.median, 14); assert.equal(h1.finished, 3);
   assert.equal(h2.median, 20); assert.equal(h2.finished, 2); assert.equal(h2.started, 3);
@@ -40,6 +42,23 @@ test('a young unit is never scored as late, and a share from too few units is no
   assert.deepEqual(w[30], { eligible: 20, done: 20, share: 1 });
   const few = F.run(DEF, many.slice(0, 5), '2026-11-30').handoffs[1].within[30];
   assert.equal(few.share, null); assert.equal(few.eligible, 5);
+});
+
+test('time to finish counts the units still waiting, worked by hand', async () => {
+  const F = await load();
+  // Ten units start on day 0. Four finish on day 10, two on day 20. Four are still waiting on day 30 (today).
+  const pairs = [].concat(Array(4).fill([0, 10]), Array(2).fill([0, 20]), Array(4).fill([0, null]));
+  const many = pairs.concat(pairs);                    // 20 units, so shares are reported
+  const t = F.timeToFinish(many, 30);
+  assert.equal(t.units, 20); assert.equal(t.finished, 12);
+  assert.equal(t.shareBy[30], 0.6);                    // 1 - (1 - 8/20) * (1 - 4/12) = 0.6
+  assert.equal(t.halfByDay, 20, 'half had finished by day 20');
+  assert.equal(t.shareBy[45], null, 'nothing has been watched for 45 days, so nothing is claimed');
+  // A plain median over the finished units alone would say 10 days.
+  // Waiting units that are young do not drag the answer down: add 20 that started yesterday.
+  const young = F.timeToFinish(many.concat(Array(20).fill([29, null])), 30);
+  assert.equal(young.shareBy[30], 0.6); assert.equal(young.halfByDay, 20);
+  assert.equal(F.timeToFinish(pairs.slice(0, 5), 30).halfByDay, null, 'too few units to say');
 });
 
 test('more evidence lights up more stations without changing the engine', async () => {
@@ -87,12 +106,15 @@ test('the public Austin file: agrees with the permit clock, and holds nothing be
   assert.equal(r.inProgress, CLOCK.open.total);
   assert.equal(r.stuckUnits, CLOCK.open.buckets.find((b) => b.label.startsWith('Over')).n);
   for (const w of F.WINDOWS) assert.equal(r.handoffs[1].within[w].done, CLOCK.base.within[w].done, 'final within ' + w + ' days');
+  assert.ok(r.headline.halfByDay > r.headline.medianDays, 'counting the units still waiting gives a longer, more honest wait than the finished ones alone');
+  assert.ok(r.busiestWeek.finished > 0 && r.busiestWeek.shareOfAll > 0 && r.busiestWeek.shareOfAll <= 1);
+  assert.equal(Object.keys(TABLE.zipShapes).length >= Object.keys(TABLE.zipPoints).length, true, 'every counted ZIP code has an outline');
   assert.equal(r.dataProblems.outOfOrder, 0);
   assert.deepEqual(TABLE.columns, ['zip', 'applied', 'permit', 'inspection']);
   for (const u of TABLE.units) { assert.equal(u.length, 4); assert.match(u[0], /^(\d{5}|other)$/); }
   const counts = {}; TABLE.units.forEach((u) => { counts[u[0]] = (counts[u[0]] || 0) + 1; });
   for (const z of Object.keys(counts)) if (z !== 'other') assert.ok(counts[z] >= 15, 'ZIP ' + z + ' has at least 15 units');
-  assert.deepEqual(Object.keys(TABLE).sort(), ['asOf', 'built', 'columns', 'privacy', 'process', 'source', 'units', 'zipPoints'], 'no other fields ride along');
+  assert.deepEqual(Object.keys(TABLE).sort(), ['asOf', 'built', 'columns', 'privacy', 'process', 'shapeSource', 'source', 'units', 'zipPoints', 'zipShapes'], 'no other fields ride along');
   for (const [z, p] of Object.entries(TABLE.zipPoints)) { assert.ok(counts[z] >= 15); assert.equal(p.length, 2); assert.ok(String(p[0]).length <= 6, 'points are rounded to about 100 m and are a ZIP average, not a home'); }
   for (const f of ['web/lib/field-core.mjs', 'scripts/field-units.py', 'data/field/processes/austin-tx.v1.json', 'data/field/processes/houston-tx.draft.json']) assert.ok(!fs.readFileSync(root(f), 'utf8').includes(String.fromCharCode(0x2014)), f + ' has no em dash');
 });

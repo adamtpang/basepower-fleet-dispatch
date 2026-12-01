@@ -103,6 +103,34 @@ export function parseCsv(text, definition) {
   return { units, errors };
 }
 
+/**
+ * How long a handoff really takes, counting the units that have not finished it yet.
+ *
+ * A plain median over finished units is too low while a line is ramping up, because the units that have finished are
+ * the quick ones. This is the Kaplan-Meier estimate: at each day, of the units still waiting and old enough to have
+ * reached that day, what share finished on it. A unit still waiting counts for every day it has waited, then drops out.
+ *
+ * pairs: [startDay, endDay or null]. Returns the share finished within each window, and the day by which half had
+ * finished (null when fewer than half can be said to have finished yet).
+ */
+export function timeToFinish(pairs, asOf) {
+  const obs = pairs.filter((p) => p[1] == null || p[1] >= p[0]).map((p) => (p[1] != null ? { t: p[1] - p[0], done: true } : { t: asOf - p[0], done: false })).filter((o) => o.t >= 0);
+  const days = [...new Set(obs.filter((o) => o.done).map((o) => o.t))].sort((x, y) => x - y);
+  let alive = 1, half = null;
+  const curve = [];
+  for (const t of days) {
+    const atRisk = obs.filter((o) => o.t >= t).length, finished = obs.filter((o) => o.done && o.t === t).length;
+    if (!atRisk) break;
+    alive *= 1 - finished / atRisk;
+    curve.push([t, 1 - alive]);
+    if (half == null && alive <= 0.5) half = t;
+  }
+  const by = (w) => { let v = 0; for (const [t, f] of curve) { if (t <= w) v = f; else break; } return v; };
+  const longest = obs.length ? Math.max(...obs.map((o) => o.t)) : 0;
+  return { units: obs.length, finished: obs.filter((o) => o.done).length, halfByDay: obs.length >= MIN_SHARE ? half : null,
+    shareBy: Object.fromEntries(WINDOWS.map((w) => [w, obs.length >= MIN_SHARE && longest >= w ? round(by(w)) : null])) };
+}
+
 function within(pairs, asOf) {
   // pairs: [startDay, endDay or null]. A unit is only scored against a window it is old enough for.
   const out = {};
@@ -160,11 +188,13 @@ export function run(definition, units, asOf) {
     const a = measured[k], b = measured[k + 1];
     const started = rows.filter((r) => r.days[a] != null), took = started.filter((r) => r.days[b] != null && r.days[b] >= r.days[a]).map((r) => r.days[b] - r.days[a]);
     handoffs.push({ from: steps[a].id, to: steps[b].id, label: steps[a].label + ' to ' + steps[b].label.toLowerCase(), skipped: steps.slice(a + 1, b).map((s) => s.label),
-      started: started.length, finished: took.length, median: median(took), p90: pct(took, 0.9), within: within(started.map((r) => [r.days[a], r.days[b]]), now) });
+      started: started.length, finished: took.length, median: median(took), p90: pct(took, 0.9), within: within(started.map((r) => [r.days[a], r.days[b]]), now),
+      typical: timeToFinish(started.map((r) => [r.days[a], r.days[b]]), now) });
   }
 
   const finished = rows.filter((r) => r.done && r.days[firstStep] != null), total = finished.map((r) => r.days[lastStep] - r.days[firstStep]);
   const wip = rows.filter((r) => !r.done);
+  const whole = timeToFinish(rows.filter((r) => r.days[firstStep] != null).map((r) => [r.days[firstStep], r.days[lastStep]]), now);
 
   const group = (key) => {
     const m = new Map();
@@ -207,10 +237,13 @@ export function run(definition, units, asOf) {
     process: { id: definition.id, version: definition.version, name: definition.name || definition.id, fingerprint: fingerprint(definition) },
     asOf, units: rows.length,
     measuredSteps: measured.map((i) => steps[i].id), unmeasuredSteps: steps.filter((_, i) => !has[i]).map((s) => s.id),
-    headline: { from: steps[firstStep].id, to: steps[lastStep].id, label: steps[firstStep].label + ' to ' + steps[lastStep].label.toLowerCase(), finished: total.length, medianDays: median(total), p90Days: pct(total, 0.9) },
+    headline: { from: steps[firstStep].id, to: steps[lastStep].id, label: steps[firstStep].label + ' to ' + steps[lastStep].label.toLowerCase(), finished: total.length, medianDays: median(total), p90Days: pct(total, 0.9),
+      halfByDay: whole.halfByDay, shareBy: whole.shareBy },
     inProgress: wip.length, stuckUnits: wip.filter((r) => now - r.days[r.at] > STUCK_AFTER).length,
     stations, handoffs, stuck, byZip: group('zip'), byCrew: rows.some((r) => r.crew) ? group('crew') : [],
     weeks: [...weeks.values()].sort((a, b) => a.week.localeCompare(b.week)),
+    // Records that close in bursts suggest paperwork batches, so an "open" unit may already be done in the field.
+    busiestWeek: (() => { const ws = [...weeks.values()], all = ws.reduce((t, w) => t + w.finished, 0), top = ws.reduce((m, w) => (w.finished > m.finished ? w : m), { week: null, finished: 0 }); return { week: top.week, finished: top.finished, shareOfAll: all ? round(top.finished / all) : null }; })(),
     dataProblems: { outOfOrder, future },
   };
 }

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Page } from "@/components/mw/site";
 import { Bars, DataTable, Note, Panel, PanelHead, Small, Split, Stat, StatRow } from "@/components/mw/ui";
 import { count, days, loadPermits, longDate, MIN_ZIP, monthName, share, shortDate, whole } from "@/lib/permits";
+import { loadField } from "@/lib/field";
 import { AUTHOR, REPO } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -16,6 +17,8 @@ const AGE = ["var(--bpc-color-green-20)", "var(--bpc-color-green-60)", "var(--bp
 
 export default function Permits() {
   const d = loadPermits(), b = d.base, o = d.open, p = d.peers;
+  // The same wait, counting permits still open (see lib/field-core.mjs, timeToFinish). The plain median over finished permits is too low.
+  const toFinal = loadField().result.handoffs.find((x) => x.to === "inspection")?.typical;
   const w45 = b.within["45"], w60 = b.within["60"], w90 = b.within["90"];
   const over90 = o.buckets.find((x) => x.label.startsWith("Over"))?.n ?? 0;
   const first = d.months[0], last = d.months[d.months.length - 1];
@@ -61,7 +64,7 @@ export default function Permits() {
         </Panel>
 
         <Panel aria-labelledby="h-s2">
-          <PanelHead id="h-s2" title="Step 2: from permit to final inspection" sub={`This wait covers the install and the city's inspection. Of permits old enough to judge, ${share(w45)} were final within 45 days and ${share(w60)} within 60. Among the ${count(b.step2Finished.n)} that have finished, the median was ${whole(b.step2Finished.median)} days.`} />
+          <PanelHead id="h-s2" title="Step 2: from permit to final inspection" sub={`This wait covers the install and the city's inspection. Of permits old enough to judge, ${share(w45)} were final within 45 days and ${share(w60)} within 60. Among the ${count(b.step2Finished.n)} that have finished, the median was ${whole(b.step2Finished.median)} days.${toFinal?.halfByDay != null ? ` That is too low as a forecast, because the quick ones finish first: counting the permits still open, half are through in ${toFinal.halfByDay} days.` : ""}`} />
           <div className="space-y-5 p-5 sm:p-6">
             <div>
               <p className="mb-3 text-small font-semibold">Open permits by days since issue</p>

@@ -31,7 +31,7 @@ export default function Home() {
         Built by <a className="font-medium text-foreground underline underline-offset-2" href={AUTHOR.url}>{AUTHOR.name}</a>. Independent project. Not affiliated with or endorsed by Base Power or the City of Austin. Public records as of {longDate(table.asOf)}. A prototype: Base has data I do not.
       </Small>
 
-      <div className="mt-8"><FieldBoard definition={definition} initial={result} points={table.zipPoints} asOf={table.asOf} /></div>
+      <div className="mt-8"><FieldBoard definition={definition} initial={result} points={table.zipPoints} shapes={table.zipShapes} asOf={table.asOf} /></div>
 
       <div className="mt-4 space-y-4">
         <Panel aria-labelledby="h-recipe">
