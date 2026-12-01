@@ -78,7 +78,8 @@ func TestCrawlerDiscoveryFiles(t *testing.T) {
 	}
 	for _, location := range []string{
 		"https://megawatt.fun/",
-		"https://megawatt.fun/live",
+		"https://megawatt.fun/markets",
+		"https://megawatt.fun/financing",
 		"https://megawatt.fun/about",
 		"https://megawatt.fun/contact",
 		"https://megawatt.fun/privacy",
@@ -89,7 +90,7 @@ func TestCrawlerDiscoveryFiles(t *testing.T) {
 	}
 
 	llms := readSiteFile(t, "llms.txt")
-	for _, page := range []string{"https://megawatt.fun/", "https://megawatt.fun/live", "https://megawatt.fun/privacy"} {
+	for _, page := range []string{"https://megawatt.fun/", "https://megawatt.fun/permits", "https://megawatt.fun/privacy"} {
 		if !strings.Contains(llms, page) {
 			t.Errorf("llms.txt missing %s", page)
 		}
@@ -99,7 +100,8 @@ func TestCrawlerDiscoveryFiles(t *testing.T) {
 func TestHomepagePublishesActionAndTrustLinks(t *testing.T) {
 	home := readSiteFile(t, "index.html")
 	for _, fragment := range []string{
-		`href="/live">Live prices</a>`, // in the shared header
+		`href="/permits">Permit clock</a>`, // the shared header
+		`href="/five">Other tools</a>`,
 		`href="/about">About`,
 		`href="/contact">Contact`,
 		`href="/privacy">Privacy`,

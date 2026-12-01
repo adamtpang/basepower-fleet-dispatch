@@ -154,6 +154,6 @@ test('page: ComEd shows the Illinois VPP route with cited sources, every sheet s
   assert.ok(refs.length && refs.every((n) => listed.includes(n)));
   pg.build('PECO');
   assert.match(pg.$.sheet.innerHTML, /House Bill 2264/);
-  const pageHtml = fs.readFileSync(path.join(ROOT, 'pitch.html'), 'utf8');
+  const pageHtml = fs.readFileSync(path.join(ROOT, 'utilities.html'), 'utf8');
   assert.ok(!/in the shape Base Power sells/.test(pageHtml));
 });

@@ -94,7 +94,7 @@ test('supply bom: the template is fictional, covers every category, and loads ba
 test('supply bom: no em dashes in the new files', () => {
   const fs = require('node:fs');
   const path = require('node:path');
-  for (const f of ['supply-core.js', 'supply.js', 'supply.css', 'supply.html', 'docs/plug-and-play/supply.md']) {
+  for (const f of ['supply-core.js', 'supply.js', 'supply.css', 'supplychain.html', 'docs/plug-and-play/supply.md']) {
     assert.ok(!fs.readFileSync(path.join(__dirname, '..', f), 'utf8').includes(String.fromCharCode(0x2014)), f);
   }
 });

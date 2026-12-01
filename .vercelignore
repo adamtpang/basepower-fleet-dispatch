@@ -29,3 +29,14 @@ scripts/
 tests/
 analysis/
 interviews/
+
+# Private local agent transcripts (never commit or deploy)
+docs/grokbot/
+docs/sessions/
+SESSION_DIGEST.md
+
+# Base Power's licensed typeface was captured locally as a design reference. It is not ours to serve.
+**/PPNeueMontreal*
+assets/fonts/
+# Loose local images that no page uses.
+/insull-load-diversity.png

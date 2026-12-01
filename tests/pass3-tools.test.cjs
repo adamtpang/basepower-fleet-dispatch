@@ -226,7 +226,7 @@ test('15 capacity illustration fits the market: accredited only in PJM, MISO, IS
 });
 
 test('16 and 17 pitch copy: utility-programs eyebrow, neutral partner note, El Paso Electric as a pilot', () => {
-  const html = fs.readFileSync(path.join(ROOT, 'pitch.html'), 'utf8');
+  const html = fs.readFileSync(path.join(ROOT, 'utilities.html'), 'utf8');
   assert.doesNotMatch(html, /Business to government/);
   assert.match(html, /<p class="eyebrow">Utility programs<\/p>/);
   assert.doesNotMatch(html, /leaves out|not confirmed|without either being wrong/);
@@ -302,7 +302,7 @@ test('10 pitch page: an out-of-range program size is an error, never "Ready" wit
   pg.build('ComEd');
   assert.match(pg.$.sheet.innerHTML, /pt-capacity-accredited/);
   assert.match(pg.$.sheet.innerHTML, /nyiso\.com/);
-  const html = fs.readFileSync(path.join(ROOT, 'pitch.html'), 'utf8');
+  const html = fs.readFileSync(path.join(ROOT, 'utilities.html'), 'utf8');
   assert.match(html, /<input id="mw" type="number" min="0" max="5000" step="any"/);
 });
 
@@ -319,7 +319,7 @@ test('18 shelved tools page: no "Tool 00x" labels; experiments with a smaller ba
 });
 
 test('pass 3 files carry no em dashes', () => {
-  for (const f of ['yourdata.js', 'api/_lib.js', 'supply-core.js', 'supply.js', 'market-core.js', 'pitch-core.js', 'pitch.js', 'pitch.html', 'launch-core.js', 'launch.js', 'zip-launch-core.js', 'bom-check-core.js', 'bom-check.js', 'tools.html', 'site.css',
+  for (const f of ['yourdata.js', 'api/_lib.js', 'supply-core.js', 'supply.js', 'market-core.js', 'pitch-core.js', 'pitch.js', 'utilities.html', 'launch-core.js', 'launch.js', 'zip-launch-core.js', 'bom-check-core.js', 'bom-check.js', 'tools.html', 'site.css',
     'api/v1/launch.js', 'api/v1/supply.js', 'api/v1/market.js', 'api/v1/pitch.js', 'api/v1/zip.js', 'docs/api.md', 'docs/plug-and-play/supply.md', 'docs/plug-and-play/market.md', 'docs/plug-and-play/pitch.md', 'docs/plug-and-play/launch.md', 'tests/pass3-tools.test.cjs']) {
     assert.ok(!fs.readFileSync(path.join(ROOT, f), 'utf8').includes(String.fromCharCode(0x2014)), f);
   }

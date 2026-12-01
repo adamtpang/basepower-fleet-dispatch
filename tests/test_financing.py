@@ -43,8 +43,9 @@ class DispatchTests(unittest.TestCase):
         self.assertIn("Independent analysis, not affiliated with Base Power", html)
         self.assertIn("What I couldn't see", html)
         self.assertIn("/notes/financing-a-home-battery", (ROOT / "scripts" / "serve.py").read_text())
-        self.assertIn("https://megawatt.fun/notes/financing-a-home-battery", (ROOT / "sitemap.xml").read_text())
-        self.assertIn("https://megawatt.fun/notes/financing-a-home-battery", (ROOT / "llms.txt").read_text())
+        # Shelved since 2026-11-20: still served, unlisted.
+        self.assertNotIn("https://megawatt.fun/notes/financing-a-home-battery", (ROOT / "sitemap.xml").read_text())
+        self.assertIn('content="noindex"', html)
 
 
 if __name__ == "__main__":

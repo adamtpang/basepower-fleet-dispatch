@@ -73,14 +73,14 @@ test('facts: the page\'s sentences are computed from the data', () => {
   assert.ok(Math.abs(F.totalValueUsd - sum(D.sources.map((s) => s.valueUsd))) < 1);
 });
 
-test('page: loads its parts, sits in the header under Grid, and has no em dash', () => {
+test('page: loads its parts, carries the shared header, is unlisted, and has no em dash', () => {
   const html = fs.readFileSync(root('grid.html'), 'utf8');
   for (const f of ['vendor/carbon/styles.min.css', 'shell.css', 'day.css', 'generation.css', 'grid.css', 'nav.js', 'grid-core.js', 'grid.js']) assert.ok(html.includes('/' + f), f);
   assert.match(html, /<link rel="canonical" href="https:\/\/megawatt\.fun\/grid">/);
   const header = /<!--mw-header-->[\s\S]*?<!--\/mw-header-->/.exec(fs.readFileSync(root('index.html'), 'utf8'))[0];
-  assert.ok(header.includes('<a href="/grid">How power flows</a>') && header.includes('<a href="/live">Live prices</a>'));
+  assert.match(html, /<meta name="robots" content="noindex">/, 'shelved 2026-11-20: unlisted');
   assert.ok(html.includes(header), 'the same header as the homepage');
-  assert.match(fs.readFileSync(root('sitemap.xml'), 'utf8'), /megawatt\.fun\/grid</);
+  assert.doesNotMatch(fs.readFileSync(root('sitemap.xml'), 'utf8'), /megawatt\.fun\/grid</); // shelved 2026-11-20
   for (const f of ['grid.html', 'grid.css', 'grid.js', 'grid-core.js', 'scripts/grid-ercot.py', 'data/grid-ercot.json']) {
     assert.ok(!fs.readFileSync(root(f), 'utf8').includes(String.fromCharCode(0x2014)), f + ' has no em dash');
   }

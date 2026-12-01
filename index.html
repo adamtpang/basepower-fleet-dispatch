@@ -2,157 +2,105 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>megawatt.fun: one battery, one day</title>
+<title>megawatt.fun: five things that slow down a home battery company</title>
 <link rel="canonical" href="https://megawatt.fun/">
-<meta name="description" content="Drag through one day of a home battery on real PJM and Texas prices: when it charges, when it runs the home, and what that is worth to the home, the company that owns it, a lender and a data center. Independent, not affiliated with Base Power.">
-<meta property="og:title" content="megawatt.fun: one battery, one day">
-<meta property="og:description" content="What a home battery does through a day of real grid prices, and who makes what. Public data. Not affiliated with Base Power.">
+<meta name="description" content="Humanity climbs by using more energy, and home batteries let the grid deliver more of it. Five working tools, built from public data, for five things that slow a company like Base Power down: where to launch, the case to a utility, supply chain risk, financing, and customer onboarding. Independent. Built by Adam Pang.">
+<meta property="og:title" content="megawatt.fun: five things that slow down a home battery company">
+<meta property="og:description" content="Five working tools from public data for five things that slow a home battery company down. Independent. Not affiliated with Base Power.">
 <meta property="og:url" content="https://megawatt.fun/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.ico">
-<!--og--><meta property="og:site_name" content="megawatt.fun"><meta property="og:image" content="https://megawatt.fun/og.png?v=1"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A day of Houston grid prices with a home battery charging midday and powering the home in the evening. megawatt.fun by Adam Pang."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="megawatt.fun: one battery, one day"><meta name="twitter:description" content="What a home battery does through a day of real grid prices, and who makes what. Public data. Not affiliated with Base Power."><meta name="twitter:image" content="https://megawatt.fun/og.png?v=1"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><!--/og-->
-<link rel="preload" href="/fonts/ibm-plex-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/vendor/carbon/styles.min.css"><link rel="stylesheet" href="/shell.css"><link rel="stylesheet" href="/day.css">
+<!--og--><meta property="og:site_name" content="megawatt.fun"><meta property="og:image" content="https://megawatt.fun/og.png?v=2"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The seven stations of a home battery install in Austin, with counts from city permit records for the three that public records can measure. megawatt.fun by Adam Pang."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="megawatt.fun: five things that slow down a home battery company"><meta name="twitter:description" content="Five working tools from public data for five things that slow a home battery company down. Independent. Not affiliated with Base Power."><meta name="twitter:image" content="https://megawatt.fun/og.png?v=2"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><!--/og-->
+<link rel="stylesheet" href="/shell.css"><link rel="stylesheet" href="/gifts.css">
 <script src="/nav.js" defer></script>
-<script src="/pjm-core.js" defer></script>
-<script src="/finance-core.js" defer></script>
-<script src="/day-core.js" defer></script>
-<script src="/day.js" defer></script>
-<script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
-</script>
-<script type="module" src="/day-scene.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the day</a>
-<!--mw-header--><header class="mw-header"><a class="mw-name" href="/">megawatt<span>.fun</span></a><button class="mw-menu-btn" type="button" aria-expanded="false" aria-controls="mw-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 14.8h16V16H2zm0-5.4h16v1.2H2zM2 4h16v1.2H2z"/></svg></button><nav class="mw-nav" id="mw-nav" aria-label="Main navigation"><ul><li><a href="/twin">The twin</a></li><li><a href="/generation">Power supply</a></li><li><button type="button" aria-expanded="false">Homes<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M5 6 0 1l.7-.7L5 4.6 9.3.3l.7.7z"/></svg></button><ul class="sub"><li><a href="/">One battery, one day</a></li><li><a href="/battery">Texas battery tool</a></li><li><a href="/pjm">PJM utility ranking</a></li><li><a href="/market">US market map</a></li></ul></li><li><button type="button" aria-expanded="false">Data centers<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M5 6 0 1l.7-.7L5 4.6 9.3.3l.7.7z"/></svg></button><ul class="sub"><li><a href="/data-centers">What a data center pays</a></li><li><a href="/siting">Texas siting and the queue</a></li></ul></li><li><button type="button" aria-expanded="false">Grid<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M5 6 0 1l.7-.7L5 4.6 9.3.3l.7.7z"/></svg></button><ul class="sub"><li><a href="/grid">How power flows</a></li><li><a href="/live">Live prices</a></li></ul></li><li><a href="/finance">Financing</a></li><li><a href="/notes">Notes</a></li></ul></nav></header><!--/mw-header-->
+<a class="skip" href="#main">Skip to the five tools</a>
+<!--mw-header--><header class="mw-header"><a class="mw-name" href="/">megawatt<span>.fun</span></a><button class="mw-menu-btn" type="button" aria-expanded="false" aria-controls="mw-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 14.8h16V16H2zm0-5.4h16v1.2H2zM2 4h16v1.2H2z"/></svg></button><nav class="mw-nav" id="mw-nav" aria-label="Main navigation"><ul><li><a href="/">Field line</a></li><li><a href="/permits">Permit clock</a></li><li><a href="/five">Other tools</a></li><li><a href="/about">About</a></li></ul></nav></header><!--/mw-header-->
 
-<main id="main" class="wrap" data-wait>
-  <h1>One battery, one day.</h1>
-  <p class="say" id="say">Loading real prices.</p>
-  <div class="place cds--form-item"><div class="cds--select"><label class="cds--label" for="zone">Utility area</label><div class="cds--select-input__wrapper"><select id="zone" class="cds--select-input"></select><svg class="cds--select__arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 11 3 6l.7-.7L8 9.6l4.3-4.3.7.7z"/></svg></div></div></div>
+<main id="main" class="gifts">
+  <h1>Five things that slow down a home battery company.</h1>
+  <p class="gifts-say">A civilization advances by using more energy. Humanity sits at about 0.73 on the Kardashev scale, and the grid is one of the things holding it there: it is built for its busiest hour and sits part idle the rest. A battery on a home lets the same wires deliver more.</p>
+  <p class="gifts-say">So every home battery installed sooner is a small step up. Base Power is installing them fast, and five things slow that down. I built a working tool for each one, from public data.</p>
+  <p class="gifts-by">Built by <a href="https://github.com/adamtpang">Adam Pang</a>. Independent project. Not affiliated with or endorsed by Base Power. These are proofs of concept: Base has data I do not. <a href="/roadmap">How the 0.73 is worked out</a>.</p>
 
-  <section class="stage" aria-label="A day in the life of a home battery">
-    <div class="scene" id="scene">
-      <canvas id="stage-canvas" hidden aria-hidden="true"></canvas>
-      <div class="fallback" id="stage-fallback">
-        <svg viewBox="0 0 320 200" role="img" aria-label="A house with a battery on its side wall">
-          <ellipse cx="160" cy="184" rx="150" ry="14" fill="#e0e0e0"/>
-          <path d="M66 104 L160 44 L254 104 Z" fill="#525252"/>
-          <rect x="82" y="104" width="156" height="78" fill="#ffffff" stroke="#161616" stroke-width="1.5"/>
-          <rect x="146" y="134" width="28" height="48" fill="#e0e0e0" stroke="#161616" stroke-width="1.5"/>
-          <rect x="98" y="122" width="30" height="26" fill="#d0e2ff" stroke="#161616" stroke-width="1.5"/>
-          <rect x="192" y="122" width="30" height="26" fill="#d0e2ff" stroke="#161616" stroke-width="1.5"/>
-          <rect class="batt" x="244" y="138" width="22" height="44" stroke="#161616" stroke-width="1.5"/>
-        </svg>
-      </div>
-    </div>
+  <ol class="chain" aria-label="How the five tools connect to the climb">
+    <li><b>Five frictions</b><span>where to go, who to convince, parts, money, onboarding</span></li>
+    <li><b>Batteries installed sooner</b><span>each day removed is a battery working a day earlier</span></li>
+    <li><b>A grid that delivers more</b><span>stored at midday, used at the evening peak</span></li>
+    <li><b>Up the scale</b><span>more energy for every person</span></li>
+  </ol>
 
-    <div class="read" aria-live="polite">
-      <div class="now"><p class="state" id="chip" data-s="idle">Standing by</p><p class="clock" id="clock">6 PM</p></div>
-      <p class="why" id="why"></p>
-      <div class="kpis">
-        <div class="cds--tile kpi"><p class="k">Power costs</p><p class="v"><span id="price">0.0¢</span><small>a kWh</small></p></div>
-        <div class="cds--tile kpi"><p class="k">Battery</p><p class="v"><span id="soc">100%</span></p><div class="gauge" id="gauge"><i id="gauge-fill" style="width:100%"></i></div></div>
-        <div class="cds--tile kpi"><p class="k">Cash so far today</p><p class="v" id="tally">$0.00</p></div>
-        <div class="cds--tile kpi"><p class="k">Yearly value</p><p class="v" id="year">$0</p></div>
-      </div>
-    </div>
+  <ol class="gift-list">
+    <li class="gift">
+      <a class="gift-link" href="/markets">
+        <span class="gift-n">1</span>
+        <span class="gift-body">
+          <span class="gift-t">Markets: where to launch next</span>
+          <span class="gift-pair"><span class="gift-b"><i>Today</i>Each new state costs a launch, and choosing the order means weighing prices, rules and outage risk state by state.</span>
+          <span class="gift-a"><i>With this tool</i>Every state is scored on one public-data scale. At equal weights the strongest outside Base's public footprint are Michigan, California and Maryland.</span></span>
+          <span class="gift-meta">Why it matters for the climb: batteries go first where the grid needs them most. Data as of 29 Oct 2026.</span>
+        </span>
+      </a>
+    </li>
+    <li class="gift">
+      <a class="gift-link" href="/utilities">
+        <span class="gift-n">2</span>
+        <span class="gift-body">
+          <span class="gift-t">Utilities: the case to a utility</span>
+          <span class="gift-pair"><span class="gift-b"><i>Today</i>Where homes cannot choose their power supplier, the only way in is a program with the utility, and each pitch starts from a blank page.</span>
+          <span class="gift-a"><i>With this tool</i>Pick any of 897 US utilities with at least 10,000 homes. One button builds a one-page case from that utility's own filed numbers.</span></span>
+          <span class="gift-meta">Why it matters for the climb: it reaches the homes a retail offer cannot. From EIA-861 2025.</span>
+        </span>
+      </a>
+    </li>
+    <li class="gift">
+      <a class="gift-link" href="/supplychain">
+        <span class="gift-n">3</span>
+        <span class="gift-body">
+          <span class="gift-t">Supply chain: what could stop the next install</span>
+          <span class="gift-pair"><span class="gift-b"><i>Today</i>One short part holds up a whole battery, and a shortage is often found when the part fails to arrive.</span>
+          <span class="gift-a"><i>With this tool</i>Eight parts are watched for lead time, price and 2026 US rules. Power chips are the longest wait: order most of a year ahead.</span></span>
+          <span class="gift-meta">Why it matters for the climb: the factory keeps shipping. Data as of 4 Nov 2026.</span>
+        </span>
+      </a>
+    </li>
+    <li class="gift">
+      <a class="gift-link" href="/financing">
+        <span class="gift-n">4</span>
+        <span class="gift-body">
+          <span class="gift-t">Financing: how much a lender would lend</span>
+          <span class="gift-pair"><span class="gift-b"><i>Today</i>Batteries are paid for with debt, so growth is capped by how much a lender will advance against each one.</span>
+          <span class="gift-a"><i>With this tool</i>Change any input and see the loan one battery, or a fleet, can carry. On the page's generic inputs the battery's yearly cash, not its cost, sets the limit.</span></span>
+          <span class="gift-meta">Why it matters for the climb: debt is what turns thousands of batteries into millions. Generic inputs, not Base's numbers.</span>
+        </span>
+      </a>
+    </li>
+    <li class="gift">
+      <a class="gift-link" href="/permits">
+        <span class="gift-n">5</span>
+        <span class="gift-body">
+          <span class="gift-t">Onboarding: from signing up to a working battery</span>
+          <span class="gift-pair"><span class="gift-b"><i>Today</i>Between a customer signing and a working battery sit a city permit, an install and an inspection, with back-and-forth at each step.</span>
+          <span class="gift-a"><i>With this tool</i>A clock built from Austin's public permit records: <span id="pc-permits">904</span> Base Power permits since July, a median of <span id="pc-step1">14</span> days to get one, and <span id="pc-w60">51%</span> through final inspection within 60 days.</span></span>
+          <span class="gift-meta">Why it matters for the climb: each day removed is a battery working a day sooner. Records as of 30 Nov 2026.</span>
+        </span>
+      </a>
+    </li>
+  </ol>
 
-    <div class="scrub">
-      <div class="chart-head"><p class="chart-title" id="chart-title">Price of power through an average day, cents a kWh</p><button class="cds--btn cds--btn--primary cds--btn--sm play" id="play" type="button">Play the day</button></div>
-      <div class="chart" id="chart" aria-hidden="true"></div>
-      <input id="hour" type="range" min="0" max="23" step="1" value="18" aria-label="Hour of the day">
-      <ul class="legend">
-        <li><i class="l-charge"></i>Charging</li>
-        <li><i class="l-run"></i><span id="leg-run">Running the home</span></li>
-        <li id="leg-peak"><i class="l-peak"></i>Grid peak hour</li>
-      </ul>
-    </div>
-  </section>
-  <p class="note" id="strip-cap"></p>
-
-  <section class="who" id="who" aria-labelledby="h-who">
-    <h2 id="h-who">Who makes what</h2>
-    <div class="cds--tabs"><div class="cds--tab--list" role="tablist" aria-label="Who makes what">
-      <button class="cds--tabs__nav-item cds--tabs__nav-link cds--tabs__nav-item--selected" role="tab" id="t-home" aria-controls="p-home" aria-selected="true" type="button">The home</button>
-      <button class="cds--tabs__nav-item cds--tabs__nav-link" role="tab" id="t-owner" aria-controls="p-owner" aria-selected="false" type="button" tabindex="-1">The battery's owner</button>
-      <button class="cds--tabs__nav-item cds--tabs__nav-link" role="tab" id="t-fund" aria-controls="p-fund" aria-selected="false" type="button" tabindex="-1">A lender</button>
-      <button class="cds--tabs__nav-item cds--tabs__nav-link" role="tab" id="t-load" aria-controls="p-load" aria-selected="false" type="button" tabindex="-1">A data center</button>
-    </div></div>
-
-    <div class="panel" role="tabpanel" id="p-home" aria-labelledby="t-home">
-      <p class="intro">The household does not buy the battery. It pays a small fee and gets backup power. These are Base Power's published Texas terms, shown as the model.</p>
-      <div class="cols">
-        <table class="cds--data-table cds--data-table--md ledger"><thead><tr><th><div class="cds--table-header-label">What it pays</div></th><th></th></tr></thead><tbody>
-          <tr><td>Install, once</td><td>$695</td></tr>
-          <tr><td>Membership, a month</td><td>$19</td></tr>
-          <tr class="sum"><td>First year, all in</td><td>$923</td></tr>
-        </tbody></table>
-        <div>
-          <table class="cds--data-table cds--data-table--md ledger"><thead><tr><th><div class="cds--table-header-label">What it gets</div></th><th></th></tr></thead><tbody>
-            <tr><td>Battery on the wall</td><td>39.2 kWh</td></tr>
-            <tr><td>Backup in an outage</td><td>up to 36 hours</td></tr>
-            <tr><td id="home-used-k">Used on an average day</td><td id="home-used">31%</td></tr>
-          </tbody></table>
-          <p class="call calm" id="home-call"></p>
-        </div>
-      </div>
-      <p class="src">Source: basepowercompany.com, read 11 Nov 2026. First year is $695 plus 12 months at $19.</p>
-    </div>
-
-    <div class="panel" role="tabpanel" id="p-owner" aria-labelledby="t-owner" hidden>
-      <p class="intro" id="owner-say"></p>
-      <table class="cds--data-table cds--data-table--md ledger"><thead><tr><th><div class="cds--table-header-label">One battery</div></th><th><div class="cds--table-header-label">A year</div></th></tr></thead><tbody id="owner-dl"></tbody></table>
-      <p class="call" id="owner-call"></p>
-      <p class="src" id="owner-src"></p>
-      <p class="more" id="owner-more"><a class="cds--link" href="/pjm">All 20 PJM utility areas, ranked, and what each state needs to launch</a></p>
-    </div>
-
-    <div class="panel" role="tabpanel" id="p-fund" aria-labelledby="t-fund" hidden>
-      <p class="intro" id="fund-say"></p>
-      <div class="knobs">
-        <div class="cds--form-item"><label class="cds--label" for="f-cost">Installed cost, $ a kWh</label><input id="f-cost" class="cds--text-input" type="number" inputmode="decimal" min="0" max="5000" step="10"></div>
-        <div class="cds--form-item"><label class="cds--label" for="f-rate">Interest, % a year</label><input id="f-rate" class="cds--text-input" type="number" inputmode="decimal" min="0" max="30" step="0.25"></div>
-        <div class="cds--form-item"><label class="cds--label" for="f-tenor">Loan, years</label><input id="f-tenor" class="cds--text-input" type="number" inputmode="numeric" min="1" max="30" step="1"></div>
-        <div class="cds--form-item"><label class="cds--label" for="f-dscr">Cash cover wanted</label><input id="f-dscr" class="cds--text-input" type="number" inputmode="decimal" min="1" max="3" step="0.05"></div>
-      </div>
-      <div class="cols">
-        <table class="cds--data-table cds--data-table--md ledger"><thead><tr><th><div class="cds--table-header-label">What has to be paid for</div></th><th></th></tr></thead><tbody id="cost-dl"></tbody></table>
-        <table class="cds--data-table cds--data-table--md ledger"><thead><tr><th><div class="cds--table-header-label">What the cash supports</div></th><th></th></tr></thead><tbody id="debt-dl"></tbody></table>
-      </div>
-      <p class="call" id="debt-call"></p>
-      <div class="years">
-        <h3>Cash in, year by year</h3>
-        <div class="ybars" id="ybars" role="img"></div>
-        <div class="ynums" id="ynums" aria-hidden="true"></div>
-        <ul class="legend">
-          <li><i class="l-fee"></i>Membership fees</li>
-          <li><i class="l-tag"></i>Peak charges avoided</li>
-          <li><i class="l-nrg"></i>Buying low, using high</li>
-        </ul>
-      </div>
-      <p class="src" id="fund-src"></p>
-      <p class="more"><a class="cds--link" href="/finance">The full financing tool</a></p>
-    </div>
-
-    <div class="panel" role="tabpanel" id="p-load" aria-labelledby="t-load" hidden>
-      <p class="intro" id="load-say"></p>
-      <div class="knobs one"><div class="cds--form-item"><label class="cds--label" for="mw">Size, MW</label><input id="mw" class="cds--text-input" type="number" inputmode="numeric" min="1" max="2000" step="1" value="100"></div></div>
-      <table class="cds--data-table cds--data-table--md ledger"><thead><tr><th><div class="cds--table-header-label">A data center</div></th><th><div class="cds--table-header-label">A year</div></th></tr></thead><tbody id="load-dl"></tbody></table>
-      <p class="call" id="load-call"></p>
-      <p class="src" id="load-src"></p>
-      <p class="more"><a class="cds--link" href="/data-centers">The full data center page: the four peak hours and what flexibility saves</a></p>
-      <p class="more"><a class="cds--link" href="/siting">Texas siting: the large-load queue and where prices are</a></p>
-    </div>
+  <section class="gifts-next" aria-labelledby="h-next">
+    <h2 id="h-next">Three things I would test on day one with Base's data</h2>
+    <ol>
+      <li>Which missing item causes most of the back-and-forth between a customer signing and the permit application.</li>
+      <li>What separates the permits that reach final inspection in 30 days from the ones still open at 90.</li>
+      <li>Where on the grid one more battery is worth the most, down to the feeder.</li>
+    </ol>
   </section>
 
-  <footer>
-    <p>Independent. Not affiliated with Base Power or PJM. Every figure is public data or a labelled estimate.</p>
-    <details><summary>Sources</summary><ol id="sources"></ol></details>
-  </footer>
+  <p class="mw-note">Every figure is public data or a labelled estimate, with its source on the tool's page. Base's numbers are Base's claims and are labelled that way.</p>
 </main>
-<!--mw-footer--><footer class="mw-footer"><nav aria-label="Site"><a href="/about">About</a><a href="/sources">Sources</a><a href="/notes">Notes</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav><p>megawatt.fun is independent. It is not affiliated with Base Power, ERCOT, PJM, Oncor or any company named on it. Figures are public data or labelled estimates.</p></footer><!--/mw-footer-->
+<!--mw-footer--><footer class="mw-footer"><nav aria-label="Site"><a href="/about">About</a><a href="/sources">Sources</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav><p>megawatt.fun is an independent project by Adam Pang. It is not affiliated with or endorsed by Base Power or any company named on it. Figures are public data or labelled estimates.</p></footer><!--/mw-footer-->
 </body>
 </html>

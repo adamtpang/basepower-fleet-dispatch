@@ -16,3 +16,14 @@ docs/base-repo-learning/
 assets/fonts/
 .vercel/staging/
 analysis/cache/
+
+# Private local agent transcripts (never commit or deploy)
+docs/grokbot/
+docs/sessions/
+SESSION_DIGEST.md
+
+# The assembled site, built by web/build-site.mjs
+dist/
+
+# Captures of basepowercompany.com, kept locally as a design reference. Not ours to publish.
+design/base-language/screens/

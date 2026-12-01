@@ -1,0 +1,54 @@
+/* The landing page: five problems, one card each. Loads after shell.css (font, tokens, header, page frame).
+   Plain HTML and CSS, no script, so it reads the same with JavaScript off and in link previews. */
+body { background: var(--mw-bg); color: var(--mw-text); font-family: var(--mw-font); }
+.gifts-say { max-width: 42rem; margin: 1rem 0 0; font-size: 1.125rem; line-height: 1.5; color: var(--mw-text); }
+.gifts-by { margin: .75rem 0 0; font-size: .875rem; line-height: 1.43; color: var(--mw-text-2); }
+.gifts a { color: var(--mw-blue-text); }
+
+.gift-list { list-style: none; margin: 2.5rem 0 0; padding: 0; border-top: 1px solid var(--mw-border); }
+.gift { border-bottom: 1px solid var(--mw-border); }
+.gift-link { display: flex; gap: 1rem; padding: 1.5rem 0; color: inherit !important; text-decoration: none; }
+.gift-link:hover .gift-t { color: var(--mw-blue-text); text-decoration: underline; }
+.gift-link:focus-visible { outline: 2px solid var(--mw-blue); outline-offset: 2px; }
+.gift-n { flex: none; width: 2rem; font-size: 1.25rem; font-weight: 300; line-height: 1.4; color: var(--mw-text-3); font-variant-numeric: tabular-nums; }
+.gift-body { display: flex; flex-direction: column; gap: .375rem; min-width: 0; max-width: 42rem; }
+.gift-t { font-size: 1.25rem; line-height: 1.4; font-weight: 400; color: var(--mw-text); }
+.gift-p { font-size: .875rem; line-height: 1.43; color: var(--mw-text-2); }
+.gift-f { font-size: 1rem; line-height: 1.5; color: var(--mw-text); }
+.gift-meta { font-size: .75rem; line-height: 1.34; letter-spacing: .32px; color: var(--mw-text-3); }
+
+.gifts-next { margin-top: 3rem; padding: 1.5rem; background: var(--mw-layer); }
+.gifts-next h2 { margin: 0 0 .75rem; font-size: 1.25rem; line-height: 1.4; font-weight: 400; }
+.gifts-next ol { margin: 0; padding-left: 1.25rem; max-width: 42rem; line-height: 1.5; }
+.gifts-next li + li { margin-top: .375rem; }
+
+@media (min-width: 42rem) {
+  .gift-link { padding: 1.75rem 0; }
+  .gift-n { width: 3rem; font-size: 1.5rem; }
+}
+
+/* The second opening paragraph sits closer to the first. */
+.gifts-say + .gifts-say { margin-top: .75rem; }
+
+/* The thread from the five tools to the Kardashev climb: four steps, read left to right (top to bottom on a phone). */
+.chain { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 2px; background: var(--mw-border); border: 1px solid var(--mw-border); }
+.chain li { position: relative; padding: .875rem 1rem; background: var(--mw-layer); }
+.chain li:last-child { background: var(--mw-text); color: #fff; }
+.chain b { display: block; font-size: 1rem; line-height: 1.375; font-weight: 600; }
+.chain span { display: block; margin-top: .125rem; font-size: .75rem; line-height: 1.34; letter-spacing: .32px; color: var(--mw-text-2); }
+.chain li:last-child span { color: #c6c6c6; }
+.chain li:not(:last-child)::after { content: ""; position: absolute; left: 1.25rem; bottom: -7px; width: 12px; height: 12px; background: var(--mw-layer); transform: rotate(45deg); z-index: 1; }
+
+/* Each card: what happens today, and what the tool changes. */
+.gift-pair { display: grid; gap: .5rem; margin-top: .25rem; }
+.gift-b, .gift-a { display: block; padding-left: .75rem; font-size: .9375rem; line-height: 1.47; border-left: 3px solid var(--mw-border-strong); color: var(--mw-text-2); }
+.gift-a { border-left-color: var(--mw-charge); color: var(--mw-text); }
+.gift-pair i { display: block; font-style: normal; font-size: .75rem; line-height: 1.34; letter-spacing: .32px; color: var(--mw-text-3); }
+.gift-a i { color: var(--mw-charge-text); }
+
+@media (min-width: 42rem) {
+  .chain { grid-template-columns: repeat(4, 1fr); }
+  .chain li:not(:last-child)::after { left: auto; right: -7px; bottom: auto; top: calc(50% - 6px); }
+  .gift-pair { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .gift-body { max-width: none; }
+}

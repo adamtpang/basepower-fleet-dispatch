@@ -1,9 +1,9 @@
 // Builds the link preview card (og.png, 1200x630) and the home screen icon (apple-touch-icon.png, 180x180).
 // Run from the repo root: node scripts/make-og.mjs
 //
-// The card draws one real day of ERCOT day-ahead prices at Houston Hub from data/ercot-dam-houston.json, with the
-// site's own battery schedule from data/day-ercot.json shaded on it (charge 10 AM to 2 PM, discharge 7 to 9 PM,
-// Central). That schedule is the site's example, not Base Power's dispatch. Rerun after either file changes.
+// The card shows the field line: the seven stations of an Austin install, the three that public permit records can
+// measure, and the headline number, all computed by web/lib/field-core.mjs from data/field. Rerun after the data changes.
+// Stations drawn as dashed outlines are assumed steps with no public date; they are not Base Power's own process.
 //
 // No dependencies: it writes the card as HTML (scripts/og/card.html, kept so the source of the PNG can be read) and
 // asks a local Chromium browser (Edge or Chrome, or the path in $OG_BROWSER) to screenshot it.
@@ -14,56 +14,56 @@ import { pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
 
 const ROOT = resolve(import.meta.dirname, '..');
-const prices = JSON.parse(readFileSync(join(ROOT, 'data/ercot-dam-houston.json'), 'utf8'));
-const schedule = JSON.parse(readFileSync(join(ROOT, 'data/day-ercot.json'), 'utf8')).schedule;
+const { run, unitsFromTable } = await import(pathToFileURL(join(ROOT, 'web/lib/field-core.mjs')).href);
+const definition = JSON.parse(readFileSync(join(ROOT, 'data/field/processes/austin-tx.v1.json'), 'utf8'));
+const table = JSON.parse(readFileSync(join(ROOT, 'data/field/austin-tx.units.json'), 'utf8'));
+const r = run(definition, unitsFromTable(table), table.asOf);
+if (r.headline.halfByDay == null) throw new Error('The headline number is not known yet, so there is nothing honest to put on the card.');
 
-const hours = prices.hours.slice().sort((a, b) => a.hour_ending - b.hour_ending).map((h) => h.usd_mwh);
-if (hours.length !== 24 || hours.some((v) => typeof v !== 'number')) throw new Error('expected 24 hourly prices in data/ercot-dam-houston.json');
-const [c0, c1] = schedule.charge, [r0, r1] = schedule.discharge; // hour of day the window starts and ends, Central
-
-const date = new Date(prices.delivery_date + 'T12:00:00Z');
+const date = new Date(table.asOf + 'T12:00:00Z');
 const dateLabel = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
-// Base Power's public colors, as the site's --bpc-* tokens name them (site.css).
+// Base Power's public colors, as the site's --bpc-* tokens name them (design/base-language/base-tokens.css).
 const C = { bg: '#1e4d2b', line: '#ffffff', charge: '#b2dd79', run: '#ed6c30', small: '#d8d7d5' };
+const W = 1200, H = 630, M = 64;
 
-// Chart: lower part of the card, inside 64px margins.
-const W = 1200, H = 630, M = 64, top = 318, bottom = 520, left = M, right = W - M;
-const x = (h) => left + (h / 24) * (right - left);
-const lo = Math.min(...hours), hi = Math.max(...hours), pad = (hi - lo) * 0.12;
-const y = (v) => bottom - ((v - (lo - pad)) / (hi + pad - (lo - pad))) * (bottom - top);
-let path = `M${x(0).toFixed(1)} ${y(hours[0]).toFixed(1)}`;
-hours.forEach((v, h) => { path += `H${x(h + 1).toFixed(1)}`; if (h < 23) path += `V${y(hours[h + 1]).toFixed(1)}`; }); // one flat step per hour
-const band = (a, b, fill) => `<rect x="${x(a).toFixed(1)}" y="${top - 8}" width="${(x(b) - x(a)).toFixed(1)}" height="${bottom - top + 8}" fill="${fill}"/>`;
-const label = (a, b, text, fill) => `<text x="${((x(a) + x(b)) / 2).toFixed(1)}" y="${top - 22}" text-anchor="middle" fill="${fill}" font-size="26" font-weight="500">${text}</text>`;
-const ticks = [[0, '12a'], [6, '6a'], [12, '12p'], [18, '6p'], [24, '12a']]
-  .map(([h, t], i, a) => `<text x="${x(h).toFixed(1)}" y="${bottom + 34}" text-anchor="${i === 0 ? 'start' : i === a.length - 1 ? 'end' : 'middle'}" fill="${C.small}" font-size="20">${t}</text>`).join('');
+// The line: one box per station. A measured station is filled and shows how many units reached it; an assumed one is an outline.
+const gap = 10, bw = (W - M * 2 - gap * (r.stations.length - 1)) / r.stations.length, top = 372, bh = 132;
+const stations = r.stations.map((s, i) => {
+  const x = M + i * (bw + gap), words = s.label.split(' '), mid = Math.ceil(words.length / 2);
+  const lines = words.length > 1 ? [words.slice(0, mid).join(' '), words.slice(mid).join(' ')] : [s.label];
+  return `<g transform="translate(${x.toFixed(1)} ${top})">
+<rect width="${bw.toFixed(1)}" height="${bh}" rx="12" fill="${s.measured ? C.charge : 'none'}" stroke="${s.measured ? C.charge : C.small}" stroke-opacity="${s.measured ? 1 : 0.5}" stroke-width="2" ${s.measured ? '' : 'stroke-dasharray="6 6"'}/>
+<text x="14" y="28" font-size="15" fill="${s.measured ? C.bg : C.small}" opacity="${s.measured ? 0.75 : 0.8}">${i + 1}</text>
+${lines.map((l, k) => `<text x="14" y="${56 + k * 21}" font-size="17" font-weight="600" fill="${s.measured ? C.bg : C.small}">${l}</text>`).join('')}
+${s.measured ? `<text x="14" y="${bh - 16}" font-size="26" font-weight="600" fill="${C.bg}">${s.reached.toLocaleString('en-US')}</text>` : ''}
+</g>`;
+}).join('\n');
 
 const font = (w) => `@font-face { font-family: "Instrument Sans"; src: url("${pathToFileURL(join(ROOT, `fonts/instrument-sans-latin-${w}-normal.woff2`))}") format("woff2"); font-weight: ${w}; }`;
 const card = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>megawatt.fun link preview</title>
-<!-- Generated by scripts/make-og.mjs from data/ercot-dam-houston.json and data/day-ercot.json. Do not edit by hand. -->
+<!-- Generated by scripts/make-og.mjs from data/field. Do not edit by hand. -->
 <style>
 ${font(400)} ${font(500)} ${font(600)}
 html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; background: ${C.bg}; }
 body { position: relative; font-family: "Instrument Sans", sans-serif; color: #fff; }
-.site { position: absolute; left: ${M}px; top: 52px; font-size: 30px; font-weight: 500; color: ${C.small}; }
-h1 { position: absolute; left: ${M}px; top: 112px; margin: 0; font-size: 72px; line-height: 1; font-weight: 600; letter-spacing: -0.5px; }
+.site { position: absolute; left: ${M}px; top: 48px; font-size: 28px; font-weight: 500; color: ${C.small}; }
+h1 { position: absolute; left: ${M}px; top: 96px; margin: 0; width: 700px; font-size: 58px; line-height: 1.06; font-weight: 600; letter-spacing: -0.5px; }
+.big { position: absolute; right: ${M}px; top: 84px; text-align: right; }
+.big b { display: block; font-size: 168px; line-height: 0.95; font-weight: 600; letter-spacing: -5px; color: ${C.charge}; }
+.big span { display: block; margin-top: 6px; font-size: 22px; line-height: 1.25; color: #fff; }
 svg { position: absolute; left: 0; top: 0; font-family: "Instrument Sans", sans-serif; }
 .foot { position: absolute; left: ${M}px; right: ${M}px; bottom: 34px; font-size: 20px; color: ${C.small}; white-space: nowrap; }
 </style></head>
 <body>
 <div class="site">megawatt.fun</div>
-<h1>One battery, one day</h1>
+<h1>Every install, tracked like a unit on a factory line</h1>
+<div class="big"><b>${r.headline.halfByDay}</b><span>days for half of installs,<br>permit application to final inspection</span></div>
 <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">
-${band(c0, c1, C.charge)}${band(r0, r1, C.run)}
-<line x1="${left}" x2="${right}" y1="${bottom + 8}" y2="${bottom + 8}" stroke="${C.small}" stroke-opacity=".35" stroke-width="1"/>
-<path d="${path}" fill="none" stroke="${C.bg}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><!-- a dark edge, so the line reads over the light green band -->
-<path d="${path}" fill="none" stroke="${C.line}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-${label(c0, c1, 'charges', C.charge)}${label(r0, r1, 'runs the home', C.run)}
-${ticks}
+${stations}
 </svg>
-<div class="foot">ERCOT day-ahead prices, Houston Hub, ${dateLabel} · by Adam Pang · Not affiliated with Base Power</div>
+<div class="foot">${r.units.toLocaleString('en-US')} Austin installs from city permit records, ${dateLabel} · by Adam Pang · Not affiliated with Base Power</div>
 </body></html>
 `;
 

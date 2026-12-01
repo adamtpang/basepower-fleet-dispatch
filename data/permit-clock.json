@@ -1,0 +1,688 @@
+{
+ "asOf": "2026-11-30",
+ "built": "2026-12-01",
+ "start": "2026-07-01",
+ "source": {
+  "title": "City of Austin, Issued Construction Permits",
+  "url": "https://data.austintexas.gov/Building-and-Development/Issued-Construction-Permits/3syk-w9eu",
+  "filter": "Electrical permits, work class \"Auxiliary Power\", contractor name contains \"BASE POWER\""
+ },
+ "base": {
+  "permits": 904,
+  "step1": {
+   "median": 14.0,
+   "p90": 23
+  },
+  "step2Finished": {
+   "n": 308,
+   "median": 36.0,
+   "p90": 63
+  },
+  "within": {
+   "30": {
+    "eligible": 590,
+    "done": 92,
+    "share": 0.1559
+   },
+   "45": {
+    "eligible": 429,
+    "done": 162,
+    "share": 0.3776
+   },
+   "60": {
+    "eligible": 341,
+    "done": 174,
+    "share": 0.5103
+   },
+   "90": {
+    "eligible": 157,
+    "done": 115,
+    "share": 0.7325
+   }
+  }
+ },
+ "baseEarlier": 2,
+ "open": {
+  "total": 596,
+  "medianAge": 26.0,
+  "buckets": [
+   {
+    "label": "0 to 30 days",
+    "n": 314
+   },
+   {
+    "label": "31 to 60 days",
+    "n": 161
+   },
+   {
+    "label": "61 to 90 days",
+    "n": 81
+   },
+   {
+    "label": "Over 90 days",
+    "n": 40
+   }
+  ]
+ },
+ "weeks": [
+  {
+   "week": "2026-06-29",
+   "issued": 1
+  },
+  {
+   "week": "2026-07-20",
+   "issued": 2
+  },
+  {
+   "week": "2026-07-27",
+   "issued": 16
+  },
+  {
+   "week": "2026-08-03",
+   "issued": 13
+  },
+  {
+   "week": "2026-08-10",
+   "issued": 38
+  },
+  {
+   "week": "2026-08-17",
+   "issued": 41
+  },
+  {
+   "week": "2026-08-24",
+   "issued": 46
+  },
+  {
+   "week": "2026-08-31",
+   "issued": 36
+  },
+  {
+   "week": "2026-09-07",
+   "issued": 48
+  },
+  {
+   "week": "2026-09-14",
+   "issued": 48
+  },
+  {
+   "week": "2026-09-21",
+   "issued": 25
+  },
+  {
+   "week": "2026-09-28",
+   "issued": 39
+  },
+  {
+   "week": "2026-10-05",
+   "issued": 28
+  },
+  {
+   "week": "2026-10-12",
+   "issued": 48
+  },
+  {
+   "week": "2026-10-19",
+   "issued": 62
+  },
+  {
+   "week": "2026-10-26",
+   "issued": 99
+  },
+  {
+   "week": "2026-11-02",
+   "issued": 105
+  },
+  {
+   "week": "2026-11-09",
+   "issued": 43
+  },
+  {
+   "week": "2026-11-16",
+   "issued": 91
+  },
+  {
+   "week": "2026-11-23",
+   "issued": 75
+  }
+ ],
+ "months": [
+  {
+   "month": "2026-07",
+   "issued": 19,
+   "step1Median": 13,
+   "step1P90": 17,
+   "final": 17,
+   "within45": {
+    "eligible": 19,
+    "done": 14,
+    "share": 0.7368
+   },
+   "within60": {
+    "eligible": 19,
+    "done": 15,
+    "share": 0.7895
+   }
+  },
+  {
+   "month": "2026-08",
+   "issued": 138,
+   "step1Median": 12.0,
+   "step1P90": 15,
+   "final": 100,
+   "within45": {
+    "eligible": 138,
+    "done": 32,
+    "share": 0.2319
+   },
+   "within60": {
+    "eligible": 138,
+    "done": 72,
+    "share": 0.5217
+   }
+  },
+  {
+   "month": "2026-09",
+   "issued": 178,
+   "step1Median": 17.0,
+   "step1P90": 22,
+   "final": 97,
+   "within45": {
+    "eligible": 178,
+    "done": 72,
+    "share": 0.4045
+   },
+   "within60": {
+    "eligible": 178,
+    "done": 85,
+    "share": 0.4775
+   }
+  },
+  {
+   "month": "2026-10",
+   "issued": 255,
+   "step1Median": 15,
+   "step1P90": 37,
+   "final": 94,
+   "within45": {
+    "eligible": 94,
+    "done": 44,
+    "share": 0.4681
+   },
+   "within60": {
+    "eligible": 6,
+    "done": 2,
+    "share": 0.3333
+   }
+  },
+  {
+   "month": "2026-11",
+   "issued": 314,
+   "step1Median": 14.0,
+   "step1P90": 23,
+   "final": 0,
+   "within45": {
+    "eligible": 0,
+    "done": 0,
+    "share": null
+   },
+   "within60": {
+    "eligible": 0,
+    "done": 0,
+    "share": null
+   }
+  }
+ ],
+ "zips": [
+  {
+   "zip": "78731",
+   "permits": 92,
+   "step1Median": 14.0,
+   "within45": {
+    "eligible": 55,
+    "done": 16,
+    "share": 0.2909
+   },
+   "open": 50
+  },
+  {
+   "zip": "78746",
+   "permits": 77,
+   "step1Median": 15,
+   "within45": {
+    "eligible": 44,
+    "done": 20,
+    "share": 0.4545
+   },
+   "open": 50
+  },
+  {
+   "zip": "78757",
+   "permits": 54,
+   "step1Median": 13.0,
+   "within45": {
+    "eligible": 33,
+    "done": 10,
+    "share": 0.303
+   },
+   "open": 29
+  },
+  {
+   "zip": "78759",
+   "permits": 54,
+   "step1Median": 15.0,
+   "within45": {
+    "eligible": 29,
+    "done": 9,
+    "share": 0.3103
+   },
+   "open": 35
+  },
+  {
+   "zip": "78704",
+   "permits": 47,
+   "step1Median": 15,
+   "within45": {
+    "eligible": 23,
+    "done": 10,
+    "share": 0.4348
+   },
+   "open": 31
+  },
+  {
+   "zip": "78749",
+   "permits": 42,
+   "step1Median": 14.0,
+   "within45": {
+    "eligible": 19,
+    "done": 2,
+    "share": 0.1053
+   },
+   "open": 34
+  },
+  {
+   "zip": "78703",
+   "permits": 38,
+   "step1Median": 14.5,
+   "within45": {
+    "eligible": 16,
+    "done": 10,
+    "share": 0.625
+   },
+   "open": 22
+  },
+  {
+   "zip": "78723",
+   "permits": 38,
+   "step1Median": 13.0,
+   "within45": {
+    "eligible": 17,
+    "done": 7,
+    "share": 0.4118
+   },
+   "open": 26
+  },
+  {
+   "zip": "78730",
+   "permits": 34,
+   "step1Median": 15.0,
+   "within45": {
+    "eligible": 17,
+    "done": 8,
+    "share": 0.4706
+   },
+   "open": 22
+  },
+  {
+   "zip": "78738",
+   "permits": 33,
+   "step1Median": 13,
+   "within45": {
+    "eligible": 13,
+    "done": 8,
+    "share": 0.6154
+   },
+   "open": 21
+  },
+  {
+   "zip": "78748",
+   "permits": 32,
+   "step1Median": 14.0,
+   "within45": {
+    "eligible": 6,
+    "done": 3,
+    "share": 0.5
+   },
+   "open": 29
+  },
+  {
+   "zip": "78745",
+   "permits": 31,
+   "step1Median": 14,
+   "within45": {
+    "eligible": 11,
+    "done": 6,
+    "share": 0.5455
+   },
+   "open": 20
+  },
+  {
+   "zip": "78747",
+   "permits": 28,
+   "step1Median": 13.5,
+   "within45": {
+    "eligible": 11,
+    "done": 3,
+    "share": 0.2727
+   },
+   "open": 21
+  },
+  {
+   "zip": "78735",
+   "permits": 28,
+   "step1Median": 15.0,
+   "within45": {
+    "eligible": 14,
+    "done": 5,
+    "share": 0.3571
+   },
+   "open": 18
+  },
+  {
+   "zip": "78734",
+   "permits": 26,
+   "step1Median": 14.0,
+   "within45": {
+    "eligible": 5,
+    "done": 3,
+    "share": 0.6
+   },
+   "open": 18
+  },
+  {
+   "zip": "78733",
+   "permits": 23,
+   "step1Median": 15,
+   "within45": {
+    "eligible": 10,
+    "done": 4,
+    "share": 0.4
+   },
+   "open": 17
+  },
+  {
+   "zip": "78727",
+   "permits": 22,
+   "step1Median": 15.5,
+   "within45": {
+    "eligible": 13,
+    "done": 4,
+    "share": 0.3077
+   },
+   "open": 13
+  },
+  {
+   "zip": "78724",
+   "permits": 21,
+   "step1Median": 15,
+   "within45": {
+    "eligible": 10,
+    "done": 4,
+    "share": 0.4
+   },
+   "open": 13
+  },
+  {
+   "zip": "78753",
+   "permits": 20,
+   "step1Median": 16.5,
+   "within45": {
+    "eligible": 11,
+    "done": 3,
+    "share": 0.2727
+   },
+   "open": 15
+  },
+  {
+   "zip": "78750",
+   "permits": 17,
+   "step1Median": 15,
+   "within45": {
+    "eligible": 6,
+    "done": 2,
+    "share": 0.3333
+   },
+   "open": 13
+  },
+  {
+   "zip": "78732",
+   "permits": 15,
+   "step1Median": 14,
+   "within45": {
+    "eligible": 6,
+    "done": 2,
+    "share": 0.3333
+   },
+   "open": 12
+  }
+ ],
+ "step1Histogram": [
+  {
+   "days": 0,
+   "n": 0
+  },
+  {
+   "days": 1,
+   "n": 0
+  },
+  {
+   "days": 2,
+   "n": 0
+  },
+  {
+   "days": 3,
+   "n": 0
+  },
+  {
+   "days": 4,
+   "n": 7
+  },
+  {
+   "days": 5,
+   "n": 0
+  },
+  {
+   "days": 6,
+   "n": 4
+  },
+  {
+   "days": 7,
+   "n": 13
+  },
+  {
+   "days": 8,
+   "n": 23
+  },
+  {
+   "days": 9,
+   "n": 58
+  },
+  {
+   "days": 10,
+   "n": 96
+  },
+  {
+   "days": 11,
+   "n": 60
+  },
+  {
+   "days": 12,
+   "n": 63
+  },
+  {
+   "days": 13,
+   "n": 80
+  },
+  {
+   "days": 14,
+   "n": 64
+  },
+  {
+   "days": 15,
+   "n": 103
+  },
+  {
+   "days": 16,
+   "n": 61
+  },
+  {
+   "days": 17,
+   "n": 65
+  },
+  {
+   "days": 18,
+   "n": 43
+  },
+  {
+   "days": 19,
+   "n": 20
+  },
+  {
+   "days": 20,
+   "n": 27
+  },
+  {
+   "days": 21,
+   "n": 11
+  },
+  {
+   "days": 22,
+   "n": 15
+  },
+  {
+   "days": 23,
+   "n": 6
+  },
+  {
+   "days": 24,
+   "n": 3
+  },
+  {
+   "days": 25,
+   "n": 1
+  },
+  {
+   "days": 26,
+   "n": 1
+  },
+  {
+   "days": 27,
+   "n": 1
+  },
+  {
+   "days": 28,
+   "n": 2
+  },
+  {
+   "days": 29,
+   "n": 2
+  },
+  {
+   "days": 30,
+   "n": 0
+  },
+  {
+   "days": 31,
+   "n": 1
+  },
+  {
+   "days": 32,
+   "n": 9
+  },
+  {
+   "days": 33,
+   "n": 2
+  },
+  {
+   "days": 34,
+   "n": 1
+  },
+  {
+   "days": 35,
+   "n": 1
+  },
+  {
+   "days": 36,
+   "n": 1
+  },
+  {
+   "days": 37,
+   "n": 1
+  },
+  {
+   "days": 38,
+   "n": 1
+  },
+  {
+   "days": 39,
+   "n": 0
+  },
+  {
+   "days": 40,
+   "n": 58
+  }
+ ],
+ "peers": {
+  "label": "Other installers, home battery permits issued in 2026",
+  "installers": 14,
+  "largest": [
+   {
+    "name": "Greenstar Power",
+    "permits": 5
+   },
+   {
+    "name": "Good Faith Energy",
+    "permits": 5
+   },
+   {
+    "name": "Atwater Burger LLC dba Mend Services",
+    "permits": 3
+   }
+  ],
+  "permits": 29,
+  "step1": {
+   "median": 23,
+   "p90": 106
+  },
+  "step2Finished": {
+   "n": 14,
+   "median": 45.5,
+   "p90": 102
+  },
+  "within": {
+   "30": {
+    "eligible": 24,
+    "done": 4,
+    "share": 0.1667
+   },
+   "45": {
+    "eligible": 20,
+    "done": 4,
+    "share": 0.2
+   },
+   "60": {
+    "eligible": 19,
+    "done": 7,
+    "share": 0.3684
+   },
+   "90": {
+    "eligible": 17,
+    "done": 7,
+    "share": 0.4118
+   }
+  }
+ },
+ "notShown": [
+  "Street addresses and permit numbers are left out. ZIP codes appear only with at least 15 permits."
+ ]
+}

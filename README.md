@@ -1,21 +1,56 @@
-# Megawatt
+# megawatt.fun
 
 [![test](https://github.com/adamtpang/megawatt.fun/actions/workflows/test.yml/badge.svg)](https://github.com/adamtpang/megawatt.fun/actions/workflows/test.yml)
 
-One tool for a home-battery company: what one battery earns at a Texas home, and how much debt that cash flow can carry. It uses the market zone ranking and the finance model. Public data, every figure tagged sourced, partly sourced, or assumption.
+**The field line.** Every home battery install tracked like a unit on a factory line: a written recipe of stations, each unit moving through them, a dated piece of evidence for each step, and a list of the units that are stuck.
 
-[Live site](https://megawatt.fun) · [API](docs/api.md) · [House models](docs/models.md)
+Base Power described [the software that runs its factory](https://www.basepowercompany.com/inside/building-the-software-behind-bases-factory). This project asks how far the same idea goes after a battery leaves the factory, using only public records.
 
-Independent. Not affiliated with Base Power.
+[Live site](https://megawatt.fun) · Built by Adam Pang · Independent. Not affiliated with or endorsed by Base Power.
 
-## The tool
+## What it runs on
 
-| Question | Page | API |
-| --- | --- | --- |
-| What does one battery earn at this home, and how much debt can it carry? | [/](https://megawatt.fun/) | `POST /api/v1/home` |
-| Where in Texas does the public price record put a home battery, and what does a large-load megawatt cost? | [/siting](https://megawatt.fun/siting) | The page reads `data/siting/`. Rebuild with `python3 scripts/build_siting.py`. |
+- **Data:** the City of Austin's open "Issued Construction Permits" data (dataset `3syk-w9eu`). 904 home battery permits issued to Base Power since 1 July 2026, as of 30 November 2026.
+- **What public records can measure:** three of the seven stations (permit applied for, permit issued, final inspection passed). The other four are assumed steps and are labelled that way on the page. They are not Base Power's own process.
+- **Privacy:** one row per install with a ZIP code and three dates. No street addresses, permit numbers or coordinates. ZIP codes with fewer than 15 installs are written as "other".
+- **The headline number** counts installs that are still waiting, not only the finished ones (a Kaplan-Meier estimate), so it does not look faster than it is.
 
-Pitch, supply, launch, bench, base, deploy and ops stay in the repo and are not linked from the site. Their APIs still answer. House models: `docs/models.md`.
+## Pages
+
+| Page | What it is |
+| --- | --- |
+| [/](https://megawatt.fun/) | The field line: stations, handoff times, a ZIP map, the stuck list, and a loader for your own file |
+| [/permits](https://megawatt.fun/permits) | The same records as a report, by month and ZIP code |
+| [/five](https://megawatt.fun/five) | Five earlier tools (markets, utilities, supply chain, financing, onboarding) |
+| [/about](https://megawatt.fun/about) | Who built it, what it is not |
+
+## Plug in your own data
+
+The homepage loads a CSV in the browser. Nothing is uploaded. One row per unit, one column per station date:
+
+```csv
+unit_id,zip,crew,signed,site,applied,permit,installed,inspection,pto
+S001,78745,Crew B,2026-09-02,2026-09-04,2026-09-09,2026-09-21,2026-10-01,2026-10-06,2026-10-13
+```
+
+- A recipe is a JSON file in `data/field/processes/`. Each recipe has a fingerprint, so a result always names the exact recipe it was computed with.
+- `data/field/sample-units.csv` is a made-up sample of 240 units for trying the loader. It is not real data.
+
+## Build and check
+
+```bash
+python scripts/field-units.py            # fetch the permit records and rebuild data/field/austin-tx.units.json
+cd web && npm ci && npm run site         # build the React pages and assemble ../dist, the files Vercel serves
+npm run check                            # check the built pages
+npm run preview                          # serve ../dist at http://localhost:8765
+```
+
+- The engine is `web/lib/field-core.mjs`, one plain file shared by the browser, the build and the tests (`tests/field.test.cjs`).
+- The app is Next.js with a static export, in `web/`. Older hand-written pages at the repo root are copied underneath it. See `web/README.md`.
+
+# Earlier work
+
+Everything below describes the earlier tools, which are still served and linked from [/five](https://megawatt.fun/five).
 
 ## Try it out
 

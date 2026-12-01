@@ -1,4 +1,8 @@
 {
+  "framework": null,
+  "installCommand": "cd web && npm ci",
+  "buildCommand": "cd web && npm run site",
+  "outputDirectory": "dist",
   "cleanUrls": true,
   "headers": [
     {
@@ -25,8 +29,28 @@
   ],
   "redirects": [
     {
+      "source": "/market",
+      "destination": "/markets",
+      "permanent": true
+    },
+    {
+      "source": "/pitch",
+      "destination": "/utilities",
+      "permanent": true
+    },
+    {
+      "source": "/supply",
+      "destination": "/supplychain",
+      "permanent": true
+    },
+    {
+      "source": "/finance",
+      "destination": "/financing",
+      "permanent": true
+    },
+    {
       "source": "/notes/expansion-map",
-      "destination": "/market",
+      "destination": "/markets",
       "permanent": true
     }
   ]

@@ -1,0 +1,52 @@
+// Checks the assembled site in ../dist, the exact files Vercel serves. Run after `npm run site`: node check-dist.mjs
+// It reads the built pages, so it catches what the unit tests cannot: a page that did not build, a header that
+// differs between the React pages and the older pages, a private file that slipped in, a stale headline number.
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const ROOT = join(import.meta.dirname, ".."), DIST = join(ROOT, "dist");
+const problems = [];
+const check = (ok, what) => { if (!ok) problems.push(what); };
+const page = (name) => { const p = join(DIST, name); check(existsSync(p), `${name} is missing`); return existsSync(p) ? readFileSync(p, "utf8") : ""; };
+const text = (html) => html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+
+// 1. The pages exist and say what they are.
+const home = page("index.html"), about = page("about.html"), permits = page("permits.html"), five = page("five.html");
+check(/tracked like a unit on a factory line/.test(text(home)), "homepage headline is not the field line");
+check(/City of Austin/.test(text(home)), "homepage does not name its data source");
+check(/Adam Pang/.test(text(about)) && !/Pangelinan/.test(about), "about page byline");
+check(/noindex/.test(permits), "permit clock should stay out of search engines");
+check(/Not affiliated/i.test(text(five)), "the five-tools page lost its independence line");
+check(/og\.png\?v=2/.test(home), "homepage does not point at the current link preview card");
+
+// 2. The headline number on the page is the one the engine computes from the data file.
+const { run, unitsFromTable } = await import(pathToFileURL(join(ROOT, "web/lib/field-core.mjs")).href);
+const definition = JSON.parse(readFileSync(join(ROOT, "data/field/processes/austin-tx.v1.json"), "utf8"));
+const table = JSON.parse(readFileSync(join(ROOT, "data/field/austin-tx.units.json"), "utf8"));
+const r = run(definition, unitsFromTable(table), table.asOf);
+check(r.headline.halfByDay != null && new RegExp(`\\b${r.headline.halfByDay}\\b`).test(text(home)), `homepage does not show the computed headline (${r.headline.halfByDay} days)`);
+check(text(home).includes(r.units.toLocaleString("en-US")), `homepage does not show the unit count (${r.units})`);
+
+// 3. Every page, React or older, carries the same four header links and the independence line.
+const HEADER = ["/", "/permits", "/five", "/about"];
+const walk = (dir, rel = "") => readdirSync(dir).flatMap((n) => statSync(join(dir, n)).isDirectory() ? walk(join(dir, n), rel + n + "/") : [rel + n]);
+const files = walk(DIST);
+for (const f of files.filter((f) => /^[^/]+\.html$/.test(f) && !/^(404|_not-found)\.html$/.test(f))) {
+  const html = readFileSync(join(DIST, f), "utf8"), header = (html.match(/<header[\s\S]*?<\/header>/) || [""])[0];
+  if (!header) continue; // a few standalone documents have no site header
+  for (const href of HEADER) check(header.includes(`href="${href}"`), `${f}: header is missing ${href}`);
+  check(/Not affiliated|not affiliated/.test(html), `${f}: independence line is missing`);
+}
+
+// 4. Nothing private or unfinished is served.
+for (const f of files) {
+  check(!/(PPNeueMontreal|CLAUDE|AGENTS|HANDOFF|CONTINUE_FROM|PROMPT_|SPEC_|STATUS\.md|\.env)/i.test(f), `${f} should not be served`);
+  check(!/^(interviews|scripts|tests|analysis|web|api)\//.test(f), `${f} should not be served`);
+  if (/\.(html|css|js|json|txt|xml)$/.test(f) && !f.startsWith("_next/")) check(!readFileSync(join(DIST, f), "utf8").includes(String.fromCharCode(0x2014)), `${f} contains an em dash`);
+}
+// The install table publishes a ZIP code and dates only.
+check(JSON.stringify(table.columns) === JSON.stringify(["zip", "applied", "permit", "inspection"]), "install table columns changed: check nothing identifying was added");
+
+if (problems.length) { console.error(problems.map((p) => "  x " + p).join("\n")); console.error(`${problems.length} problem(s) in dist`); process.exit(1); }
+console.log(`dist ok: ${files.length} files, headline ${r.headline.halfByDay} days over ${r.units} units`);

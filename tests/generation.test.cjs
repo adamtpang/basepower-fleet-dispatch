@@ -76,8 +76,8 @@ test('page: loads its parts, sits in the nav, and has no em dash', () => {
   for (const f of ['vendor/carbon/styles.min.css', 'shell.css', 'day.css', 'generation.css', 'nav.js', 'generation-core.js', 'generation.js']) assert.ok(html.includes('/' + f), f);
   assert.match(html, /<link rel="canonical" href="https:\/\/megawatt\.fun\/generation">/);
   assert.match(html, /class="mw-header"/);
-  assert.ok(fs.readFileSync(root('index.html'), 'utf8').includes('<a href="/generation">Power supply</a>'), 'in the shared header');
-  assert.match(fs.readFileSync(root('sitemap.xml'), 'utf8'), /megawatt\.fun\/generation</);
+  assert.match(html, /<meta name="robots" content="noindex">/, 'shelved 2026-11-20: unlisted');
+  assert.doesNotMatch(fs.readFileSync(root('sitemap.xml'), 'utf8'), /megawatt\.fun\/generation</); // shelved 2026-11-20
   for (const f of ['generation.html', 'generation.css', 'generation.js', 'generation-core.js', 'scripts/supply-ercot.py', 'data/supply-ercot.json']) {
     assert.ok(!fs.readFileSync(root(f), 'utf8').includes(String.fromCharCode(0x2014)), f + ' has no em dash');
   }

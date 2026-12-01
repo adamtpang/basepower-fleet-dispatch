@@ -100,15 +100,15 @@ test('inputs are clamped, and the comparison ranks zones by energy cost', () => 
   assert.ok(rows.every((r, i) => i === 0 || rows[i - 1].energyUsd <= r.energyUsd));
 });
 
-test('page: loads its parts, sits in the header under Data centers, and has no em dash', () => {
+test('page: loads its parts, carries the shared header, is unlisted, and has no em dash', () => {
   const html = fs.readFileSync(root('data-centers.html'), 'utf8');
   for (const f of ['vendor/carbon/styles.min.css', 'shell.css', 'day.css', 'largeload.css', 'nav.js', 'largeload-core.js', 'largeload.js']) assert.ok(html.includes('/' + f), f);
   assert.match(html, /<link rel="canonical" href="https:\/\/megawatt\.fun\/data-centers">/);
   const header = /<!--mw-header-->[\s\S]*?<!--\/mw-header-->/.exec(fs.readFileSync(root('index.html'), 'utf8'))[0];
-  assert.ok(header.includes('<a href="/data-centers">What a data center pays</a>') && header.includes('<a href="/siting">'));
+  assert.match(html, /<meta name="robots" content="noindex">/, 'shelved 2026-11-20: unlisted');
   assert.ok(html.includes(header), 'the same header as the homepage');
   assert.match(html, /Not affiliated with ERCOT, Oncor/);
-  assert.match(fs.readFileSync(root('sitemap.xml'), 'utf8'), /megawatt\.fun\/data-centers</);
+  assert.doesNotMatch(fs.readFileSync(root('sitemap.xml'), 'utf8'), /megawatt\.fun\/data-centers</); // shelved 2026-11-20
   for (const f of ['data-centers.html', 'largeload.css', 'largeload.js', 'largeload-core.js', 'scripts/datacenter-ercot.py', 'data/datacenter-ercot.json']) {
     assert.ok(!fs.readFileSync(root(f), 'utf8').includes(String.fromCharCode(0x2014)), f + ' has no em dash');
   }

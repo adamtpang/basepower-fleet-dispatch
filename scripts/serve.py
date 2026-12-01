@@ -7,6 +7,9 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 
 
+MOVED = {"/market": "/markets", "/pitch": "/utilities", "/supply": "/supplychain", "/finance": "/financing"}
+
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
@@ -28,14 +31,16 @@ class Handler(SimpleHTTPRequestHandler):
         if path == "/notes":
             self.path = "/notes/index.html"
         elif path == "/notes/expansion-map":
-            self.send_response(301); self.send_header("Location", "/market"); self.end_headers(); return
+            self.send_response(301); self.send_header("Location", "/markets"); self.end_headers(); return
         elif path == "/notes/where-batteries-earn-most":
             self.path = "/notes/where-batteries-earn-most.html"
         elif path == "/notes/kardashev-stack":
             self.path = "/notes/kardashev-stack.html"
         elif path == "/notes/financing-a-home-battery":
             self.path = "/notes/financing-a-home-battery.html"
-        elif path in {"/ops", "/twin", "/data-centers", "/grid", "/generation", "/pjm", "/market", "/battery", "/pitch", "/launch", "/finance", "/supply", "/plug-and-play", "/deploy", "/tools", "/kardashev", "/live", "/titans", "/roadmap", "/essay", "/why", "/sources", "/base", "/bench", "/about", "/contact", "/privacy", "/siting"}:
+        elif path in MOVED:  # the four gift pages moved on 2026-11-20 (vercel.json has the same redirects)
+            self.send_response(301); self.send_header("Location", MOVED[path]); self.end_headers(); return
+        elif path in {"/permits", "/one-day", "/markets", "/utilities", "/supplychain", "/financing", "/ops", "/twin", "/data-centers", "/grid", "/generation", "/pjm", "/battery", "/launch", "/plug-and-play", "/deploy", "/tools", "/kardashev", "/live", "/titans", "/roadmap", "/essay", "/why", "/sources", "/base", "/bench", "/about", "/contact", "/privacy", "/siting"}:
             self.path = path + ".html"
         super().do_GET()
 

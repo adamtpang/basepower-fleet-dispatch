@@ -150,12 +150,12 @@ test('ramp test: reports the first value that holds', () => {
   assert.equal(T.ramp([1, 2], () => ({}), () => false).holdsFrom, null);
 });
 
-test('page: loads its parts, is first in the header, and has no em dash', () => {
+test('page: loads its parts, carries the shared header, is unlisted, and has no em dash', () => {
   const html = fs.readFileSync(root('twin.html'), 'utf8');
   for (const f of ['vendor/carbon/styles.min.css', 'shell.css', 'day.css', 'twin.css', 'nav.js', 'finance-core.js', 'twin-core.js', 'twin.js', 'day-scene.js', 'site-scene.js']) assert.ok(html.includes('/' + f), f);
   assert.match(html, /<link rel="canonical" href="https:\/\/megawatt\.fun\/twin">/);
   const header = /<!--mw-header-->[\s\S]*?<!--\/mw-header-->/.exec(fs.readFileSync(root('index.html'), 'utf8'))[0];
-  assert.ok(header.includes('<a href="/twin">The twin</a>'));
+  assert.match(html, /<meta name="robots" content="noindex">/, 'shelved 2026-11-20: unlisted');
   assert.ok(html.includes(header), 'the same header as the homepage');
   assert.match(html, /Not affiliated with Base Power, ERCOT, Oncor/);
   assert.match(html, /id="basis-rows"/);

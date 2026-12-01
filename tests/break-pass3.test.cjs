@@ -254,7 +254,7 @@ test('10 every CSV the site writes escapes formula cells with an apostrophe', ()
 test('10 BOM checker page: "1 of 1 row has", "2 of 3 rows have"', () => {
   const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'bom-check.js'), 'utf8');
   assert.match(src, /\(flagged === 1 \? ' has' : ' have'\) \+ ' no qualified second source\./);
-  const html = require('fs').readFileSync(require('path').join(__dirname, '..', 'supply.html'), 'utf8');
+  const html = require('fs').readFileSync(require('path').join(__dirname, '..', 'supplychain.html'), 'utf8');
   assert.match(html, /Two boxes, two file formats\./);
 });
 

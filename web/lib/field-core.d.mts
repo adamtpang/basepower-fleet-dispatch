@@ -1,0 +1,13 @@
+import type { Definition, FieldResult, Typical, Unit } from "./field-types";
+export const WINDOWS: number[];
+export const MIN_SHARE: number;
+export const STUCK_AFTER: number;
+export const MAX_ROWS: number;
+export function canonical(value: unknown): string;
+export function fingerprint(definition: Definition): string;
+export function checkDefinition(definition: unknown): string[];
+export function unitsFromTable(table: { columns: string[]; units: (string | null)[][] }): Unit[];
+export function latestDate(units: Unit[]): string | null;
+export function parseCsv(text: string, definition: Definition): { units: Unit[]; errors: string[] };
+export function run(definition: Definition, units: Unit[], asOf: string): FieldResult;
+export function timeToFinish(pairs: [number, number | null][], asOf: number): Typical;

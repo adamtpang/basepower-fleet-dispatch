@@ -23,13 +23,9 @@ class KardashevStackTest(unittest.TestCase):
 
     def test_routes(self):
         self.assertIn("/notes/kardashev-stack", (ROOT / "scripts" / "serve.py").read_text())
-        self.assertIn("https://megawatt.fun/notes/kardashev-stack", (ROOT / "sitemap.xml").read_text())
-        self.assertIn("https://megawatt.fun/notes/kardashev-stack", (ROOT / "llms.txt").read_text())
-        home = (ROOT / "index.html").read_text()
-        # The home page links to Notes in the shared header and footer; the note is listed there.
-        self.assertIn('href="/notes">Notes</a>', home)
+        # Shelved since 2026-11-20: still served and listed on /notes, but not in the sitemap.
+        self.assertNotIn("https://megawatt.fun/notes/kardashev-stack", (ROOT / "sitemap.xml").read_text())
         self.assertIn('href="/notes/kardashev-stack"', (ROOT / "notes" / "index.html").read_text(encoding="utf-8"))
-        self.assertIn('href="/notes">Notes', home)
 
 
 if __name__ == "__main__":
