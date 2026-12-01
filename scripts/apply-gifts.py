@@ -9,6 +9,8 @@ What it does, safe to run again:
 import glob, re
 
 MOVED = {'/market': '/markets', '/pitch': '/utilities', '/supply': '/supplychain', '/finance': '/financing', '/notes/expansion-map': '/markets'}
+# Since 2026-12-01 the site is the field line (a React page in web/). These older pages stay listed because the
+# "Other tools" page and the footer link to them.
 GIFT = {'index.html', 'markets.html', 'utilities.html', 'supplychain.html', 'financing.html', 'permits.html',
         'about.html', 'contact.html', 'privacy.html', 'sources.html'}
 NOINDEX = '<meta name="robots" content="noindex">'

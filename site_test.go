@@ -100,8 +100,8 @@ func TestCrawlerDiscoveryFiles(t *testing.T) {
 func TestHomepagePublishesActionAndTrustLinks(t *testing.T) {
 	home := readSiteFile(t, "index.html")
 	for _, fragment := range []string{
-		`href="/markets">Markets</a>`, // the five gifts are in the shared header
-		`href="/permits">Onboarding</a>`,
+		`href="/permits">Permit clock</a>`, // the shared header
+		`href="/five">Other tools</a>`,
 		`href="/about">About`,
 		`href="/contact">Contact`,
 		`href="/privacy">Privacy`,

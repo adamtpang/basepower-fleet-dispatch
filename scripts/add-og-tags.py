@@ -7,9 +7,8 @@ The twitter:title and twitter:description copy the page's og values. Safe to run
 """
 import glob, html, re
 
-IMAGE = 'https://megawatt.fun/og.png?v=1'
-ALT = ('A day of Houston grid prices with a home battery charging midday and powering the home in the evening. '
-       'megawatt.fun by Adam Pang.')
+IMAGE = 'https://megawatt.fun/og.png?v=2'
+ALT = ('The seven stations of a home battery install in Austin, with counts from city permit records for the three that public records can measure. megawatt.fun by Adam Pang.')
 HOME = {'og:title': 'megawatt.fun: five things that slow down a home battery company'}  # index.html; the homepage became the five-tool landing page on 2026-12-01
 
 def meta(s, attr, key):

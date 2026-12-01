@@ -99,3 +99,35 @@ main[data-wait]:not([data-ready]) > :not(h1):not(:has(h1)), main[data-wait]:not(
 /* The "use your own data" block is added by script. Its place is kept at the size it will be on each page. */
 #yourdata { display: flow-root; }
 .lp #yourdata { min-height: 66px; } .fin #yourdata, .pt #yourdata { min-height: 82px; } .sp #yourdata { min-height: 106px; } .pjm #yourdata { min-height: 86px; } .mm #yourdata { min-height: 78px; }
+
+/* ==== Base look, 2026-12-01 ====
+   The older static pages share this header with the React pages in web/, which are themed from Base Power's measured
+   design language (design/base-language). These rules re-point the header at those values so both kinds of page
+   look like one site: a white bar, the name in brand green, plain links with a pale green pill on the current page.
+   Instrument Sans (OFL, fonts/OFL.txt) stands in for Base's commercial typeface. */
+@font-face { font-family: "Instrument Sans"; src: url("/fonts/instrument-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("/fonts/instrument-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("/fonts/instrument-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+:root {
+  --mw-font: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mw-bg: #ffffff; --mw-layer: #f0eeeb; --mw-layer-hover: #f0eeeb;
+  --mw-text: #292826; --mw-text-2: #54524f; --mw-text-3: #7f7d7a;
+  --mw-border: #d8d7d5; --mw-border-strong: #a9a8a7;
+  --mw-blue: #1e4d2b; --mw-blue-hover: #102a17; --mw-blue-text: #1e4d2b;
+}
+.mw-header { height: 69px; align-items: center; border-bottom: 0; padding: 0 max(2rem, calc((100% - 66rem) / 2 + 2rem)); font: 500 14px/21px var(--mw-font); letter-spacing: .2px; }
+.mw-name { padding: 0; font-size: 17px; font-weight: 600; color: #1e4d2b !important; }
+.mw-name span { color: #54524f; }
+.mw-nav > ul::before { display: none; }
+.mw-nav > ul { align-items: center; gap: 2px; margin-left: 1.5rem; }
+.mw-nav a, .mw-nav button { height: auto; padding: 8px 12px; border: 0; border-radius: 8px; color: #292826; }
+.mw-nav a:hover, .mw-nav button:hover { background: #f0eeeb; }
+.mw-nav a[aria-current=page] { background: #d6f0b4; color: #1e4d2b; border: 0; box-shadow: none; }
+.mw-footer nav { border-top-color: #d8d7d5; }
+body > main:not(.mw-full) h1 { color: #1e4d2b; font-weight: 600 !important; }
+@media (max-width: 767px) {
+  .mw-header { height: 53px; padding: 0 0 0 1rem; }
+  .mw-nav { top: 53px; }
+  .mw-nav > ul { margin-left: 0; gap: 0; }
+  .mw-nav a, .mw-nav button { height: 48px; padding: 0 16px; border-radius: 0; border-top: 1px solid var(--mw-border); }
+}

@@ -141,7 +141,7 @@ test('fund: a utility that pays more supports more debt, and the funded cost is 
 test('page: the homepage loads its parts, links the other tools, and keeps the independence line', () => {
   const html = fs.readFileSync(root('one-day.html'), 'utf8'); // the one-day page, shelved 2026-11-20
   for (const f of ['vendor/carbon/styles.min.css', 'shell.css', 'nav.js', 'day.css', 'pjm-core.js', 'finance-core.js', 'day-core.js', 'day.js', 'day-scene.js']) assert.ok(html.includes('/' + f), f);
-  for (const href of ['/', '/markets', '/about', '/privacy', '/sources']) assert.ok(html.includes('href="' + href + '"'), href);
+  for (const href of ['/', '/five', '/about', '/privacy', '/sources']) assert.ok(html.includes('href="' + href + '"'), href);
   assert.match(html, /id="stage-canvas" hidden/);
   assert.match(html, /id="stage-fallback"/);
   assert.match(html, /<input id="hour" type="range" min="0" max="23"/);
@@ -169,7 +169,7 @@ test('design language: Carbon is vendored with no outside URLs, and every page h
     assert.ok(fs.existsSync(root('fonts/ibm-plex-sans-latin-' + w + '-normal.woff2')));
   }
   const header = /<!--mw-header-->[\s\S]*?<!--\/mw-header-->/.exec(fs.readFileSync(root('index.html'), 'utf8'))[0];
-  for (const href of ['/', '/markets', '/utilities', '/supplychain', '/financing', '/permits', '/about']) assert.ok(header.includes('href="' + href + '"'), href); // the five gifts
+  for (const href of ['/', '/permits', '/five', '/about']) assert.ok(header.includes('href="' + href + '"'), href); // the field line, the permit clock, the five earlier tools
   const pages = fs.readdirSync(root('.')).filter((f) => f.endsWith('.html')).concat(fs.readdirSync(root('notes')).map((f) => 'notes/' + f).filter((f) => f.endsWith('.html')));
   let shared = 0;
   for (const f of pages) {
