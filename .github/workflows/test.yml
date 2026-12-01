@@ -45,3 +45,13 @@ jobs:
           if grep -rlP '\x{2014}' --include='*.html' --include='*.js' --include='*.css' --include='*.json' --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=docs --exclude-dir=.vercel --exclude-dir=.cache . ; then
             echo "Em dash found in the files above"; exit 1
           fi
+
+      # Last, so the build's own output is not scanned by the steps above.
+      - name: Build the site and check the built pages
+        working-directory: web
+        run: |
+          npm ci
+          npx tsc --noEmit
+          npx eslint .
+          npm run site
+          npm run check

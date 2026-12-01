@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "site": "next build && node build-site.mjs",
+    "check": "node check-dist.mjs",
     "preview": "node serve-dist.mjs"
   },
   "dependencies": {

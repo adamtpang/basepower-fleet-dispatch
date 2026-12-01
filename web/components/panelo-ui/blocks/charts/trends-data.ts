@@ -48,5 +48,5 @@ export const trendSeries: TrendSeries[] = [
     { key: 'conv', label: 'Conversions', tone: 'text-chart-3', data: walk(91, POINTS, 6.6, 8.6) },
 ]
 
-/** Fixed axis domain — the chart labels 10% down to -10%. */
+/** Fixed axis domain, the chart labels 10% down to -10%. */
 export const TREND_DOMAIN = 11

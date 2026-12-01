@@ -90,7 +90,7 @@ func TestCrawlerDiscoveryFiles(t *testing.T) {
 	}
 
 	llms := readSiteFile(t, "llms.txt")
-	for _, page := range []string{"https://megawatt.fun/", "https://megawatt.fun/markets", "https://megawatt.fun/privacy"} {
+	for _, page := range []string{"https://megawatt.fun/", "https://megawatt.fun/permits", "https://megawatt.fun/privacy"} {
 		if !strings.Contains(llms, page) {
 			t.Errorf("llms.txt missing %s", page)
 		}

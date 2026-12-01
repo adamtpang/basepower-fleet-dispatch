@@ -1,23 +1,21 @@
 # megawatt.fun
 
-> Five working tools, built from public data by Adam Pang, for five problems a home battery company like Base Power faces. Independent. Not affiliated with or endorsed by Base Power.
+> The field line: every home battery install tracked like a unit on a factory line, built from the City of Austin's public permit records by Adam Pang. Independent. Not affiliated with or endorsed by Base Power.
 
 ## Start here
 
-- [Five things that slow down a home battery company](https://megawatt.fun/): The landing page. One card per tool: what happens today, what the tool changes, and why it matters for humanity's energy use.
-- [Markets: where to launch next](https://megawatt.fun/markets): Every US state scored for a home-battery program on public Census, EIA and FEMA data, with a retail path and a utility-partner path, and what one battery earns in each Texas load zone.
-- [Utilities: the case to a utility](https://megawatt.fun/utilities): Pick one of 897 US utilities with at least 10,000 residential customers (EIA-861 2025). One button builds a one-page case for a home-battery program from that utility's own public numbers.
-- [Supply chain: what could stop the next install](https://megawatt.fun/supplychain): One home battery broken into eight parts, each with lead time, price trend, makers and the 2026 US rules that touch it, plus a parts-list checker that runs in the browser.
-- [Financing: how much a lender would lend](https://megawatt.fun/financing): Debt sizing for one generic leased home battery and for a fleet, from the cash the battery earns after the member's payment and the federal storage tax credit. Generic inputs, not Base's numbers.
-- [Onboarding: from signing up to a working battery](https://megawatt.fun/permits): A permit clock built from the City of Austin's public permit records: how long Base Power's home battery permits take to be issued and to pass final inspection, by month and ZIP code. No addresses.
-- [About](https://megawatt.fun/about): Project purpose, operator, scope, and independence.
+- [The field line](https://megawatt.fun/): Seven stations from a customer signing to permission to operate. Public permit records measure three of them (permit applied for, permit issued, final inspection passed); the other four are assumed steps and are labelled that way. Shows time between stations, a ZIP code map, installs open longer than 90 days, and a loader for a CSV of your own.
+- [Permit clock](https://megawatt.fun/permits): The same Austin records as a report: how long Base Power's home battery permits take to be issued and to pass final inspection, by month and ZIP code. No addresses.
+- [Other tools](https://megawatt.fun/five): Five earlier tools on markets, utility programs, supply chain, financing and onboarding.
+- [About](https://megawatt.fun/about): Purpose, author, scope and independence.
 - [Sources](https://megawatt.fun/sources): Where the figures come from.
 - [Contact](https://megawatt.fun/contact) and [Privacy](https://megawatt.fun/privacy).
 
 ## Use guidance
 
-- Use megawatt.fun for educational analysis, reproducible examples, and source discovery.
-- Preserve the dates, assumptions, caveats, and source links attached to figures when quoting the site.
+- Figures are counts and durations from City of Austin open data (dataset 3syk-w9eu). Quote them with their "as of" date.
+- Time-to-finish figures count installs still waiting, not only finished ones, so they differ from a simple median.
+- The stations without a public date are assumptions, not Base Power's process.
 - Pages not listed above are earlier experiments, kept public but unlisted.
 - The public source and tests are at https://github.com/adamtpang/megawatt.fun.
-- megawatt.fun is not affiliated with ERCOT, Base Power, or any other battery company.
+- megawatt.fun is not affiliated with the City of Austin, ERCOT, Base Power, or any other battery company.

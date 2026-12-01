@@ -1,4 +1,8 @@
 {
+  "framework": null,
+  "installCommand": "cd web && npm ci",
+  "buildCommand": "cd web && npm run site",
+  "outputDirectory": "dist",
   "cleanUrls": true,
   "headers": [
     {

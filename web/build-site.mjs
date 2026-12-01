@@ -16,7 +16,7 @@ const NOTES = /^(docs\/api\.md|demo\/[^/]+\/(README|METHOD|VALIDATION|RESTARTS)\
 // Sample images that came with the Next.js template. The workspace guard blocks deleting them, so they are left out here.
 const TEMPLATE_SAMPLES = new Set(["file.svg", "globe.svg", "next.svg", "vercel.svg", "window.svg"]);
 const SERVE = /\.(html|css|js|mjs|json|txt|xml|ico|png|jpg|jpeg|webp|svg|gif|woff2|glb|csv|md|pdf|webmanifest)$/i;
-const NEVER = /(^|\/)(package(-lock)?\.json|vercel\.json|repos\.yaml|go\.(mod|sum)|.*\.go|.*\.test\.(c?js)|CLAUDE.*|AGENTS.*|.*HANDOFF.*|.*CONTINUE_FROM.*|PROMPT_.*|SPEC_.*|STATUS\.md|POV\.md)$/i;
+const NEVER = /(^|\/)(package(-lock)?\.json|vercel\.json|repos\.yaml|go\.(mod|sum)|.*\.go|.*\.test\.(c?js)|PPNeueMontreal.*|CLAUDE.*|AGENTS.*|.*HANDOFF.*|.*CONTINUE_FROM.*|PROMPT_.*|SPEC_.*|STATUS\.md|POV\.md)$/i;
 
 if (!existsSync(OUT)) throw new Error("web/out is missing. Run `next build` first.");
 rmSync(DIST, { recursive: true, force: true });
